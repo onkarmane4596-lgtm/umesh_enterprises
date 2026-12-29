@@ -33,6 +33,11 @@ export default function ProjectGallery({
   images
 }: ProjectGalleryProps) {
   const [activeCat, setActiveCat] = useState<'all' | ProjectCategory>('all');
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('category');
+    const matching = images.find(image => image.category === requested);
+    if (matching) setActiveCat(matching.category);
+  }, [images]);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [zoomed, setZoomed] = useState(false);

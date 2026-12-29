@@ -4,32 +4,47 @@ import CinematicHero from '@/components/home/CinematicHero';
 import BrandIntroduction from '@/components/home/BrandIntroduction.astro';
 import ThreeDShowcase from '@/components/home/ThreeDShowcase';
 import ServicesExperience from '@/components/home/ServicesExperience';
-import ManufacturingProcess from '@/components/home/ManufacturingProcess';
 import FeaturedProjects from '@/components/home/FeaturedProjects';
-import Industries from '@/components/home/Industries.astro';
-import Infrastructure from '@/components/home/Infrastructure.astro';
 import ClientMarquee from '@/components/home/ClientMarquee';
-import ContactCTA from '@/components/home/ContactCTA.astro';
-import { getPortfolioShowcase, getPublishedClients } from '@/lib/content/repository';
+import { getPortfolioShowcase, getPublishedClients, getDerivativesForSrc } from '@/lib/content/repository';
+import { SERVICES } from '@/data/services';
+import type { ServiceSlug } from '@/types/services';
 
 const portfolio = getPortfolioShowcase();
 const clients = getPublishedClients();
+const samples:Record<ServiceSlug,string> = {
+  'corporate-branding':'Window films, reception walls, retail displays and vehicle wraps, all matched to your brand colours.',
+  'signage-solutions':'Dimensional letters, backlit shop signs and safety signs for sites across Pune.',
+  'printing-solutions':'From short runs of business cards to large outdoor graphics on vinyl, fabric and rigid panels.',
+  'graphic-design':'Logos, layouts and artwork ready for the printing press or the cutting table.',
+  'routing-laser-cutting':'Precision-cut acrylic letters, decorative screens and custom shapes from your drawings.',
+  installation:'Site measurements, alignment, mounting and the final lighting check.'
+};
+const items=SERVICES.map(s=>({name:s.name,index:s.index,slug:s.slug,sample:samples[s.slug],image:s.heroImage,alt:s.heroImageAlt}));
+const titles = {signage:'Illuminated letters',branding:'Office graphics',printing:'Wide-format print',designing:'Paper and colour',installation:'On-site fitting','laser-cutting':'Laser cutting'};
+// Show distinct projects before additional angles of the same installation.
+const gallery = portfolio.isRealWorkAvailable
+  ? portfolio.images
+  : [...portfolio.images.slice(1), ...portfolio.images.slice(0,1)];
+const featured = new Set<string>();
+const slides = gallery.map(image => {
+  const project=portfolio.projects.find(p=>p.gallery.some(i=>i.id===image.id));
+  return {url:getDerivativesForSrc(image.src).webp || image.src, alt:image.alt,
+    title:project?.title || (!image.isConceptVisual && image.caption) || titles[image.category],
+    href:project?.hasFullCaseStudy ? '/projects/'+project.slug+'/' : '/projects/?category='+image.category};
+}).filter(slide => {
+  if (!slide.href.startsWith('/projects/?')) {
+    if (featured.has(slide.href)) return false;
+    featured.add(slide.href);
+  }
+  return true;
+}).slice(0,6);
 ---
-
-<BaseLayout>
+<BaseLayout headerTheme="dark" ogImage="/studio/lit-1536.webp">
   <CinematicHero client:load />
-  <BrandIntroduction />
+  <ServicesExperience items={items} client:visible />
   <ThreeDShowcase client:visible />
-  <ServicesExperience client:visible />
-  <ManufacturingProcess client:visible />
-  <FeaturedProjects
-    client:visible
-    isRealWorkAvailable={portfolio.isRealWorkAvailable}
-    projects={portfolio.projects}
-    images={portfolio.images}
-  />
-  <Industries />
-  <Infrastructure />
+  <FeaturedProjects slides={slides} real={portfolio.isRealWorkAvailable} client:visible />
+  <BrandIntroduction />
   {clients.length > 0 && <ClientMarquee client:visible clients={clients} />}
-  <ContactCTA />
 </BaseLayout>

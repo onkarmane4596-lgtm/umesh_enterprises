@@ -87,3 +87,8 @@
   .ue-build-scene { height: clamp(190px, 30svh, 240px); }
   .ue-build-info p { min-height: 6em; font-size: .875rem; }
 }
+.sign-drawing { position:absolute; inset:0; width:100%; height:100%; }
+@media (prefers-reduced-motion:no-preference) {
+  .sign-layer { transition:transform .5s cubic-bezier(.2,.7,.3,1); }
+  .sign-drawing { transition:background-color .35s; }
+}

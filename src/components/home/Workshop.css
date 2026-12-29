@@ -1,0 +1,57 @@
+.shop-frame:only-child { flex-basis:100%; }
+.shop-strip:has(> :only-child)::after { display:none; }
+.shop-section { background:#fff; padding-block:clamp(3.3rem,6.8vw,7.5rem); }
+.shop-top { display:flex; gap:1rem; align-items:end; justify-content:space-between; margin-bottom:clamp(1.65rem,3.7vw,4.4rem); }
+.shop-display { font:800 clamp(3.5rem,7vw,7rem)/.92 var(--font-display); text-transform:uppercase; letter-spacing:-.025em; }
+.shop-display span { color:var(--brand-red); }
+.shop-label { display:flex; align-items:center; gap:.75rem; margin-bottom:1rem; font:500 .76rem var(--font-mono); text-transform:uppercase; letter-spacing:.09em; }
+.shop-label::before { content:''; width:1.8rem; height:3px; background:var(--brand-red); }
+.shop-link { display:inline-flex; align-items:center; gap:.65rem; font-size:.95rem; min-height:44px; font-weight:750; border-bottom:1px solid; flex-shrink:0; }
+.shop-link:hover { color:var(--brand-blue); }
+.shop-grid { display:grid; align-items:start; gap:1.55rem; }
+.shop-samples { min-width:0; }
+.shop-print { position:relative; display:block; background:#141519; aspect-ratio:1.6; overflow:hidden; }
+.shop-print img { width:100%; height:100%; object-fit:cover; }
+.shop-print span { position:absolute; display:grid; place-items:center; right:1rem; bottom:1rem; width:48px; height:48px; background:white; color:#101318; border-radius:50%; }
+.shop-meta { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-top:.65rem; color:#50535c; text-transform:uppercase; letter-spacing:.04em; font:500 .67rem var(--font-mono); }
+.shop-index { border-top:1px solid #b9bdc6; }
+.shop-line { border-bottom:1px solid #c8ccd3; }
+.shop-line button,.shop-frame>span { display:flex; align-items:center; width:100%; gap:.65rem; font:700 clamp(1.45rem,2.6vw,2.85rem)/1 var(--font-display); letter-spacing:-.015em; text-transform:uppercase; }
+.shop-line button { text-align:left; min-height:clamp(61px,5vw,86px); cursor:pointer; padding-block:.72rem; }
+.shop-line small,.shop-frame small { font:500 .72rem var(--font-mono); color:#6a707a; margin-right:.25rem; }
+.shop-line svg,.shop-frame svg { margin-left:auto; flex-shrink:0; }
+.shop-line[data-selected=true] button,.shop-line button:hover { color:var(--brand-blue); }
+.shop-line[data-selected=true] button svg { transform:rotate(180deg); }
+.shop-info { padding:0 1.3rem 1rem 2rem; }
+.shop-info p { font-size:clamp(.95rem,1.17vw,1.18rem); line-height:1.55; color:#434955; }
+.shop-info a { border:0; font-size:.875rem; }
+.shop-work { overflow:clip; }
+.shop-strip { --cell:86%; --gap:1rem; display:flex; gap:var(--gap); position:relative; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory; scrollbar-width:none; }
+.shop-strip::after { content:''; flex:none; width:calc(100% - var(--cell) - var(--gap)); }
+.shop-frame { flex:0 0 var(--cell); scroll-snap-align:start; min-width:0; }
+.shop-frame img { aspect-ratio:1.2; object-fit:cover; width:100%; }
+.shop-frame>span { padding-block:1rem; font-size:clamp(1.35rem,2.2vw,2.5rem); }
+.shop-frame:hover { color:var(--brand-blue); }
+.shop-pager { display:flex; gap:.6rem; align-items:center; margin-top:1rem; }
+.shop-pager div { flex:1; background:#d6d6d8; height:2px; margin-right:1rem; }
+.shop-pager span { display:block; background:var(--brand-red); height:100%; }
+.shop-pager button { width:47px; height:47px; display:grid; place-items:center; border:1px solid #191c24; border-radius:50%; cursor:pointer; }
+.shop-pager button:hover:enabled { color:white; background:#191c24; }
+.shop-pager button:disabled { opacity:.3; cursor:default; }
+@media(max-width:600px) {
+  .shop-top { flex-wrap:wrap; gap:.6rem; }
+  .shop-top .shop-display { font-size:clamp(2.65rem,10vw,3.7rem); }
+  .shop-top a { font-size:.82rem; min-height:36px; gap:.3rem; }
+}
+@media(min-width:800px) {
+  .shop-grid { grid-template-columns:1fr 1fr; gap:5vw; }
+  .shop-print { aspect-ratio:auto; height:clamp(460px,36vw,620px); }
+  .shop-samples { position:sticky; top:calc(var(--header-height) + 1rem); }
+  .shop-strip { --cell:58%; --gap:1.6vw; }
+  .shop-frame img { aspect-ratio:1.6; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .shop-print img { animation:sheet-in .52s cubic-bezier(.22,1,.36,1) both; }
+  .shop-line svg,.shop-pager span { transition:transform .35s; }
+  @keyframes sheet-in { from { opacity:0; transform:scale(1.06); } }
+}
