@@ -1,0 +1,77 @@
+---
+import { BRAND } from '@/config/brand';
+import DesktopNavigation from '@/components/navigation/DesktopNavigation';
+import MobileNavigation from '@/components/navigation/MobileNavigation';
+
+export interface Props {
+  theme?: 'dark' | 'light';
+  currentPath: string;
+}
+
+const { theme = 'light', currentPath } = Astro.props;
+const isDark = theme === 'dark';
+---
+
+<header
+  id="site-header"
+  data-initial-theme={theme}
+  class:list={[
+    'fixed top-0 inset-x-0 z-40 h-[76px] transition-colors duration-300 border-b',
+    isDark
+      ? 'bg-[#090D13]/75 backdrop-blur-md border-white/10 text-white'
+      : 'bg-white/95 backdrop-blur-md border-[var(--border-light)] text-[#101318]'
+  ]}
+>
+  <div class="ue-container h-full flex items-center justify-between gap-4">
+    <a
+      href="/"
+      class="inline-flex items-center gap-3 focus-visible:outline-offset-4 shrink-0"
+      aria-label="Umesh Enterprises Home"
+    >
+      <span
+        class:list={[
+          'inline-flex items-center rounded-[2px] transition-colors',
+          isDark ? 'bg-white px-2.5 py-1 shadow-xs header-logo-plate' : 'px-0.5 py-0.5'
+        ]}
+      >
+        <img
+          src={BRAND.logo.primarySrc}
+          alt={BRAND.logo.alt}
+          width={BRAND.logo.intrinsicWidth}
+          height={BRAND.logo.intrinsicHeight}
+          loading="eager"
+          decoding="sync"
+          class="h-[44px] sm:h-[48px] w-auto object-contain"
+        />
+      </span>
+    </a>
+
+    <DesktopNavigation client:load currentPath={currentPath} isDarkHeader={isDark} />
+    <MobileNavigation client:load currentPath={currentPath} isDarkHeader={isDark} />
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  if (header) {
+    const initialTheme = header.dataset.initialTheme;
+    const syncHeaderOnScroll = () => {
+      const scrolled = window.scrollY > 36;
+      if (scrolled) {
+        header.classList.add('shadow-sm');
+        if (initialTheme === 'dark') {
+          header.classList.remove('bg-[#090D13]/75');
+          header.classList.add('bg-[#090D13]/95');
+        }
+      } else {
+        header.classList.remove('shadow-sm');
+        if (initialTheme === 'dark') {
+          header.classList.remove('bg-[#090D13]/95');
+          header.classList.add('bg-[#090D13]/75');
+        }
+      }
+    };
+    syncHeaderOnScroll();
+    window.addEventListener('scroll', syncHeaderOnScroll, { passive: true });
+  }
+</script>

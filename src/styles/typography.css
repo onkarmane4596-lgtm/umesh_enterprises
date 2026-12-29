@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Umesh Enterprises — Editorial Fluid Typography
+   ========================================================================== */
+
+:root {
+  --font-display: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.type-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.92;
+  font-size: clamp(46px, 12vw, 76px);
+}
+
+@media (min-width: 768px) {
+  .type-hero {
+    font-size: clamp(72px, 8.5vw, 156px);
+    line-height: 0.9;
+  }
+}
+
+.type-section-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+  font-size: clamp(36px, 4.8vw, 84px);
+}
+
+.type-sub-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+  font-size: clamp(26px, 2.8vw, 44px);
+}
+
+.type-label {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 0.8vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.type-body-lg {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.62;
+}
+
+.type-body {
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.65;
+}

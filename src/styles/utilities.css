@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Utility Classes & Form Accessibility Helpers
+   ========================================================================== */
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: var(--brand-blue);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 2px;
+  transition: top 160ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid var(--brand-red);
+  outline-offset: 2px;
+}
+
+.ue-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.ue-grid-hairline {
+  background-image:
+    linear-gradient(to right, rgba(16, 19, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 19, 24, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.ue-grid-hairline-dark {
+  background-image:
+    linear-gradient(to right, rgba(248, 250, 252, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 250, 252, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Registration crosshair motif for print & CNC precision */
+.ue-crop-mark {
+  position: relative;
+}
+
+.ue-crop-mark::before,
+.ue-crop-mark::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border-color: currentColor;
+  opacity: 0.35;
+}
+
+/* Safe minimum touch target */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Consistent focus ring */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 3px;
+}

@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-29T06:46:49.379Z",
+  "projects": [],
+  "standaloneImages": [],
+  "clients": [],
+  "machineryImages": [],
+  "infrastructureImages": [],
+  "duplicates": [],
+  "optimizedAt": "2026-12-29T06:47:02.730Z",
+  "derivatives": {
+    "/media/hero/hero-laser-mobile.webp": {
+      "480": {
+        "webp": "/media/generated/media/hero/hero-laser-mobile-480w.webp",
+        "avif": "/media/generated/media/hero/hero-laser-mobile-480w.avif"
+      }
+    },
+    "/media/hero/hero-laser.webp": {
+      "480": {
+        "webp": "/media/generated/media/hero/hero-laser-480w.webp",
+        "avif": "/media/generated/media/hero/hero-laser-480w.avif"
+      },
+      "960": {
+        "webp": "/media/generated/media/hero/hero-laser-960w.webp",
+        "avif": "/media/generated/media/hero/hero-laser-960w.avif"
+      },
+      "1600": {
+        "webp": "/media/generated/media/hero/hero-laser-1600w.webp",
+        "avif": "/media/generated/media/hero/hero-laser-1600w.avif"
+      }
+    },
+    "/media/hero/hero-printing-mobile.webp": {
+      "480": {
+        "webp": "/media/generated/media/hero/hero-printing-mobile-480w.webp",
+        "avif": "/media/generated/media/hero/hero-printing-mobile-480w.avif"
+      }
+    },
+    "/media/hero/hero-printing.webp": {
+      "480": {
+        "webp": "/media/generated/media/hero/hero-printing-480w.webp",
+        "avif": "/media/generated/media/hero/hero-printing-480w.avif"
+      },
+      "960": {
+        "webp": "/media/generated/media/hero/hero-printing-960w.webp",
+        "avif": "/media/generated/media/hero/hero-printing-960w.avif"
+      },
+      "1600": {
+        "webp": "/media/generated/media/hero/hero-printing-1600w.webp",
+        "avif": "/media/generated/media/hero/hero-printing-1600w.avif"
+      }
+    },
+    "/media/hero/hero-signage-mobile.webp": {
+      "480": {
+        "webp": "/media/generated/media/hero/hero-signage-mobile-480w.webp",
+        "avif": "/media/generated/media/hero/hero-signage-mobile-480w.avif"
+      }
+    },
+    "/media/hero/hero-signage.webp": {
+      "480": {
+        "webp": "/media/generated/media/hero/hero-signage-480w.webp",
+        "avif": "/media/generated/media/hero/hero-signage-480w.avif"
+      },
+      "960": {
+        "webp": "/media/generated/media/hero/hero-signage-960w.webp",
+        "avif": "/media/generated/media/hero/hero-signage-960w.avif"
+      },
+      "1600": {
+        "webp": "/media/generated/media/hero/hero-signage-1600w.webp",
+        "avif": "/media/generated/media/hero/hero-signage-1600w.avif"
+      }
+    },
+    "/media/services/corporate-branding.webp": {
+      "480": {
+        "webp": "/media/generated/media/services/corporate-branding-480w.webp",
+        "avif": "/media/generated/media/services/corporate-branding-480w.avif"
+      },
+      "960": {
+        "webp": "/media/generated/media/services/corporate-branding-960w.webp",
+        "avif": "/media/generated/media/services/corporate-branding-960w.avif"
+      }
+    },
+    "/media/services/graphic-design.webp": {
+      "480": {
+        "webp": "/media/generated/media/services/graphic-design-480w.webp",
+        "avif": "/media/generated/media/services/graphic-design-480w.avif"
+      },
+      "960": {
+        "webp": "/media/generated/media/services/graphic-design-960w.webp",
+        "avif": "/media/generated/media/services/graphic-design-960w.avif"
+      }
+    },
+    "/media/services/installation.webp": {
+      "480": {
+        "webp": "/media/generated/media/services/installation-480w.webp",
+        "avif": "/media/generated/media/services/installation-480w.avif"
+      },
+      "960": {
+        "webp": "/media/generated/media/services/installation-960w.webp",
+        "avif": "/media/generated/media/services/installation-960w.avif"
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Motion, Scroll-Driven Reveals & Top-Layer Dialog Rules
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Native Modal Dialogs & Mobile Drawer (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Mobile Scroll-Snap Drawer */
+.ue-drawer {
+  --drawer-width: min(24rem, 88dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.ue-drawer::backdrop {
+  background: rgba(9, 13, 19, 0.82);
+  opacity: var(--drawer-backdrop);
+}
+
+.ue-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100% var(--drawer-width);
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ue-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.ue-drawer-scroller::before {
+  content: '';
+  scroll-snap-align: start;
+}
+
+.ue-drawer-sheet {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100svh;
+  overflow-y: auto;
+  scroll-snap-align: end;
+  scrollbar-width: none;
+}
+
+@property --drawer-backdrop {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  .ue-drawer {
+    timeline-scope: --ue-drawer-fade;
+    animation: ue-drawer-fade-backdrop linear both;
+    animation-timeline: --ue-drawer-fade;
+  }
+
+  .ue-drawer-scroller {
+    scroll-timeline: --ue-drawer-fade x;
+  }
+
+  @keyframes ue-drawer-fade-backdrop {
+    0% {
+      --drawer-backdrop: 0;
+    }
+    100% {
+      --drawer-backdrop: 1;
+    }
+  }
+}
+
+/* Precision Image Clip Reveal */
+.reveal-clip {
+  transition:
+    clip-path var(--duration-reveal) var(--ease-architectural),
+    opacity var(--duration-reveal) var(--ease-architectural),
+    transform var(--duration-reveal) var(--ease-architectural);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-clip,
+  .reveal-fade {
+    transition: opacity 180ms ease !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Client Marquee (pauses on hover/focus or explicit pause button) */
+@keyframes ue-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ue-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ue-marquee-track[data-paused='false'] {
+    animation: ue-marquee 34s linear infinite;
+  }
+  .ue-marquee-track[data-paused='false']:hover,
+  .ue-marquee-track[data-paused='false']:focus-within {
+    animation-play-state: paused;
+  }
+}

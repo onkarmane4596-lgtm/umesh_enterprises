@@ -1,0 +1,46 @@
+---
+import { BUSINESS } from '@/config/business';
+import { buildGeneralWhatsAppLink } from '@/lib/utils/whatsapp';
+
+const waLink = buildGeneralWhatsAppLink();
+---
+
+<section class="bg-[#005AA5] text-white py-16 md:py-24">
+  <div class="ue-container">
+    <div class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8 space-y-4">
+        <p class="type-label text-[#DCE1E8]">Start Your Project in Pune</p>
+        <h2 class="type-section-heading text-white">
+          Need Printing, Signage or Branding Executed?
+        </h2>
+        <p class="type-body-lg text-[#E2E8F0] max-w-2xl">
+          Share dimensions, quantity, or site requirements for a clear quotation from our Pune-Nagar
+          Road team.
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+        <a
+          href="/request-quote/"
+          class="inline-flex items-center justify-center px-6 py-4 bg-[#E31E24] hover:bg-[#B81419] text-white font-mono text-xs font-semibold uppercase tracking-[0.12em] rounded-[2px] transition-colors touch-target"
+        >
+          Request Quotation →
+        </a>
+        <a
+          href={waLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-6 py-4 bg-[#090D13] hover:bg-[#121820] text-white font-mono text-xs font-semibold uppercase tracking-[0.12em] rounded-[2px] transition-colors touch-target"
+        >
+          WhatsApp Now
+        </a>
+        <a
+          href={BUSINESS.phoneHref}
+          class="inline-flex items-center justify-center px-5 py-4 border border-white/40 hover:border-white text-white font-mono text-xs font-semibold uppercase tracking-[0.12em] rounded-[2px] transition-colors touch-target"
+        >
+          {BUSINESS.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+---
+import { BUSINESS } from '@/config/business';
+import { getMachineryRegistry } from '@/lib/content/repository';
+
+const { items: machineryItems, uploadedImages, infrastructureImages } = getMachineryRegistry();
+const hasCustomMedia =
+  machineryItems.length > 0 || uploadedImages.length > 0 || infrastructureImages.length > 0;
+
+const CAPABILITY_PILLARS = [
+  {
+    code: 'PRE-PRESS & DESIGN',
+    title: 'Colour & Vector Discipline',
+    detail:
+      'In-house pre-press preparation for bleed tolerances, vector cut-paths, variable data layouts, and corporate brand consistency.'
+  },
+  {
+    code: 'PRINT PRODUCTION',
+    title: 'Digital, Offset & Wide-Format',
+    detail:
+      'Coordinated support across UV, latex, eco-solvent, offset, sublimation, and small-quantity digital colour printing.'
+  },
+  {
+    code: 'FABRICATION',
+    title: 'Routing, Laser & Assembly',
+    detail:
+      'Precision cutting for acrylics, ACP, and signage components paired with clean dimensional letter assembly.'
+  },
+  {
+    code: 'EXECUTION',
+    title: 'Pune-Wide Site Installation',
+    detail:
+      'Dedicated installation capability operating from Tulja Bhavani Nagar, Pune-Nagar Road across commercial and industrial zones.'
+  }
+];
+---
+
+<section class="bg-[#F7F8FA] text-[#101318] py-20 md:py-24 border-b border-[#DCE1E8]">
+  <div class="ue-container">
+    <div class="grid lg:grid-cols-12 gap-8 pb-10 border-b border-[#DCE1E8] items-end">
+      <div class="lg:col-span-7">
+        <p class="type-label text-[#005AA5] mb-3">Workshop &amp; Execution Readiness</p>
+        <h2 class="type-section-heading text-[#101318]">
+          Built for End-to-End Accountability.
+        </h2>
+      </div>
+      <div class="lg:col-span-5 flex flex-col lg:items-end justify-between gap-3">
+        <p class="type-body text-[#4E5766] lg:text-right">
+          Based at {BUSINESS.address.shortFormatted}, combining artwork preparation, production, and
+          installation without fragmented handoffs.
+        </p>
+        <a
+          href="/infrastructure/"
+          class="font-mono text-xs uppercase tracking-[0.12em] font-semibold text-[#005AA5] hover:text-[#E31E24]"
+        >
+          Infrastructure Overview →
+        </a>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-10">
+      {
+        CAPABILITY_PILLARS.map((pillar) => (
+          <div class="bg-white border border-[#DCE1E8] p-6 rounded-[2px] flex flex-col justify-between gap-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E31E24] font-semibold block mb-2">
+                {pillar.code}
+              </span>
+              <h3 class="font-display text-2xl font-bold uppercase text-[#101318]">
+                {pillar.title}
+              </h3>
+              <p class="text-sm text-[#4E5766] mt-2.5 leading-relaxed">{pillar.detail}</p>
+            </div>
+            <div class="h-[2px] w-10 bg-[#005AA5]" aria-hidden="true" />
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      hasCustomMedia && (
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-8">
+          {[...infrastructureImages, ...uploadedImages].slice(0, 3).map((img) => (
+            <figure class="bg-white border border-[#DCE1E8] rounded-[2px] overflow-hidden">
+              <img
+                src={img.src}
+                alt="Umesh Enterprises workshop and infrastructure view"
+                width={img.width}
+                height={img.height}
+                loading="lazy"
+                class="w-full aspect-[16/10] object-cover"
+              />
+            </figure>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>

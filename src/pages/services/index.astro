@@ -1,0 +1,106 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import ContactCTA from '@/components/home/ContactCTA.astro';
+import { SERVICES } from '@/data/services';
+import { SEO_CONFIG } from '@/config/seo';
+import { buildBreadcrumbSchema } from '@/lib/seo/schema';
+
+const siteUrl = (Astro.site?.toString() || SEO_CONFIG.siteUrl).replace(/\/$/, '');
+const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' }
+]);
+---
+
+<BaseLayout
+  title="Branding, Printing, Signage & Fabrication Services in Pune"
+  description="Explore Umesh Enterprises' six core disciplines in Pune: Corporate Branding, Signage Solutions, Commercial Printing, Graphic Design, CNC Routing & Laser Cutting, and On-Site Installation."
+  extraSchemas={[breadcrumbSchema]}
+>
+  <section class="bg-[#090D13] text-[#F8FAFC] pt-[124px] pb-16 md:pb-24 border-b border-[#26303D]">
+    <div class="ue-container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} dark />
+      <p class="type-label text-[#E31E24] mb-3">Six Integrated Disciplines</p>
+      <h1 class="type-hero text-white max-w-5xl">
+        Concept Through Installation.
+      </h1>
+      <p class="type-body-lg text-[#BEC7D1] max-w-2xl mt-6">
+        Every phase of physical brand execution—from vector graphic artwork and commercial digital
+        or offset print to laser fabrication and site mounting—coordinated under one Pune team.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-[#F7F8FA] text-[#101318] py-16 md:py-24">
+    <div class="ue-container space-y-12">
+      {
+        SERVICES.map((srv, idx) => (
+          <article class="bg-white border border-[#DCE1E8] rounded-[2px] overflow-hidden grid lg:grid-cols-12">
+            <div
+              class:list={[
+                'lg:col-span-5 relative bg-[#121820] overflow-hidden',
+                idx % 2 === 1 ? 'lg:order-2' : ''
+              ]}
+            >
+              <OptimizedImage
+                src={srv.heroImage}
+                alt={srv.heroImageAlt}
+                width={1200}
+                height={900}
+                eager={idx === 0}
+                fetchpriority={idx === 0 ? 'high' : undefined}
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                class="w-full h-full min-h-[260px] object-cover"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#090D13]/85 text-white font-mono text-[10px] uppercase tracking-wider border border-[#26303D]">
+                {srv.index} · Concept Visual
+              </span>
+            </div>
+
+            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-6">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-2">
+                  <span class="type-label text-[#E31E24]">Service {srv.index}</span>
+                  <span class="font-mono text-xs text-[#4E5766]">
+                    {srv.offerings.length} Specialisations
+                  </span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-[#101318]">
+                  {srv.name}
+                </h2>
+                <p class="type-body text-[#4E5766] mt-3 max-w-2xl">{srv.overview}</p>
+
+                <div class="flex flex-wrap gap-2 mt-5">
+                  {srv.offerings.map((item) => (
+                    <span class="px-2.5 py-1 bg-[#F7F8FA] border border-[#DCE1E8] font-mono text-[11px] text-[#101318] rounded-[2px]">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="pt-5 border-t border-[#DCE1E8] flex flex-wrap items-center gap-3">
+                <a
+                  href={`/services/${srv.slug}/`}
+                  class="inline-flex items-center gap-2 px-5 py-3 bg-[#090D13] hover:bg-[#005AA5] text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-[2px] transition-colors touch-target"
+                >
+                  Explore {srv.shortName} →
+                </a>
+                <a
+                  href={`/request-quote/?service=${srv.slug}`}
+                  class="inline-flex items-center gap-2 px-5 py-3 bg-[#E31E24] hover:bg-[#B81419] text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-[2px] transition-colors touch-target"
+                >
+                  Get a Quote
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

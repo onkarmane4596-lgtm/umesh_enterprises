@@ -1,0 +1,48 @@
+---
+import { SEO_CONFIG } from '@/config/seo';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  keywords?: string[];
+}
+
+const {
+  title,
+  description = SEO_CONFIG.defaultDescription,
+  canonicalPath = Astro.url.pathname,
+  ogImage = SEO_CONFIG.defaultOgImage,
+  noindex = false,
+  keywords = []
+} = Astro.props;
+
+const siteUrl = (Astro.site?.toString() || SEO_CONFIG.siteUrl).replace(/\/$/, '');
+const fullTitle = title ? `${title} | ${SEO_CONFIG.siteName}` : SEO_CONFIG.defaultTitle;
+const canonicalUrl = `${siteUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+const mergedKeywords = keywords.length > 0 ? keywords.join(', ') : SEO_CONFIG.localKeywords.slice(0, 8).join(', ');
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={mergedKeywords} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={SEO_CONFIG.locale} />
+<meta property="og:site_name" content={SEO_CONFIG.siteName} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageUrl} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />

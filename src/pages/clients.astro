@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import ContactCTA from '@/components/home/ContactCTA.astro';
+import { getPublishedClients } from '@/lib/content/repository';
+
+const clients = getPublishedClients();
+const hasClients = clients.length > 0;
+---
+
+<BaseLayout
+  title="Clients"
+  description="Organisations partnering with Umesh Enterprises in Pune for branding, printing, and signage."
+  noindex={!hasClients}
+>
+  <section class="bg-[#F7F8FA] text-[#101318] pt-[124px] pb-20">
+    <div class="ue-container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Clients' }]} />
+      <h1 class="type-section-heading mb-4">Client Partners</h1>
+
+      {
+        hasClients ? (
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 pt-6">
+            {clients.map((client) => (
+              <div class="bg-white border border-[#DCE1E8] p-6 rounded-[2px] flex flex-col items-center justify-center gap-3 min-h-[140px]">
+                <img
+                  src={client.logo}
+                  alt={client.name}
+                  loading="lazy"
+                  class="max-h-[64px] w-auto object-contain"
+                />
+                <span class="font-mono text-xs text-[#4E5766] text-center">{client.name}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="bg-white border border-[#DCE1E8] p-8 rounded-[2px] max-w-2xl">
+            <p class="type-body text-[#4E5766]">
+              Approved client logos have not been published yet. Upload verified client assets to{' '}
+              <code class="font-mono text-xs bg-[#F7F8FA] px-1.5 py-0.5">public/uploads/clients/</code>{' '}
+              to populate this directory automatically.
+            </p>
+            <a
+              href="/projects/"
+              class="inline-block mt-5 font-mono text-xs uppercase tracking-wider text-[#005AA5] hover:text-[#E31E24] font-semibold"
+            >
+              View Our Work →
+            </a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

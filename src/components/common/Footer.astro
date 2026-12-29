@@ -1,0 +1,161 @@
+---
+import { BRAND } from '@/config/brand';
+import { BUSINESS } from '@/config/business';
+import { FOOTER_LINKS, MEGA_MENU_SERVICES } from '@/config/navigation';
+import { buildGeneralWhatsAppLink } from '@/lib/utils/whatsapp';
+
+const currentYear = new Date().getFullYear();
+const whatsappLink = buildGeneralWhatsAppLink();
+---
+
+<footer class="bg-[#090D13] text-[#F8FAFC] border-t border-[#26303D]">
+  <div class="ue-container py-16 md:py-24">
+    <!-- Closing Editorial Headline -->
+    <div class="grid lg:grid-cols-12 gap-10 pb-14 border-b border-[#26303D] items-end">
+      <div class="lg:col-span-8">
+        <p class="type-label text-[#E31E24] mb-4">
+          Pune, Maharashtra · Est. {BUSINESS.establishedLabel}
+        </p>
+        <h2 class="type-section-heading text-white max-w-3xl">
+          Let's build something visible.
+        </h2>
+      </div>
+      <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+        <a
+          href="/request-quote/"
+          class="inline-flex items-center justify-center px-6 py-3.5 bg-[#E31E24] hover:bg-[#B81419] text-white font-mono text-xs uppercase tracking-[0.12em] font-semibold rounded-[2px] transition-colors touch-target"
+        >
+          Request a Quote →
+        </a>
+        <a
+          href={whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-6 py-3.5 bg-[#121820] hover:bg-[#18212C] border border-[#26303D] text-white font-mono text-xs uppercase tracking-[0.12em] font-semibold rounded-[2px] transition-colors touch-target"
+        >
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation & Contact Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 py-14 border-b border-[#26303D]">
+      <div class="lg:col-span-4 space-y-5">
+        <a href="/" class="inline-flex bg-white px-2.5 py-1.5 rounded-[2px]">
+          <img
+            src={BRAND.logo.primarySrc}
+            alt={BRAND.logo.alt}
+            width={BRAND.logo.intrinsicWidth}
+            height={BRAND.logo.intrinsicHeight}
+            loading="lazy"
+            class="h-[46px] w-auto object-contain"
+          />
+        </a>
+        <p class="text-sm text-[#A6B2C2] leading-relaxed max-w-sm">
+          {BUSINESS.overview}
+        </p>
+        <p class="font-mono text-xs text-[#8692A2]">
+          Earlier identity: {BUSINESS.legacyName} (Jan {BUSINESS.establishedYear})
+        </p>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="type-label text-[#8692A2] mb-4">Services</h3>
+        <ul class="space-y-2.5 text-sm">
+          {
+            MEGA_MENU_SERVICES.map((srv) => (
+              <li>
+                <a href={srv.href} class="text-[#DCE1E8] hover:text-white transition-colors">
+                  <span class="font-mono text-xs text-[#E31E24] mr-2">{srv.index}</span>
+                  {srv.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h3 class="type-label text-[#8692A2] mb-4">Company</h3>
+        <ul class="space-y-2.5 text-sm">
+          {
+            FOOTER_LINKS.company.map((link) => (
+              <li>
+                <a href={link.href} class="text-[#DCE1E8] hover:text-white transition-colors">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3 space-y-4">
+        <h3 class="type-label text-[#8692A2] mb-4">Direct Contact</h3>
+        <address class="not-italic text-sm text-[#DCE1E8] leading-relaxed space-y-3">
+          <p>{BUSINESS.address.formatted}</p>
+          <p>
+            <a href={BUSINESS.phoneHref} class="font-mono text-white hover:text-[#E31E24] transition-colors">
+              {BUSINESS.phoneDisplay}
+            </a>
+          </p>
+          <p>
+            <a href={BUSINESS.emailHref} class="text-[#A6B2C2] hover:text-white transition-colors break-all">
+              {BUSINESS.email}
+            </a>
+          </p>
+        </address>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            href={BUSINESS.mapsDirectionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-mono uppercase tracking-wider text-[#BEC7D1] hover:text-white underline underline-offset-4"
+          >
+            Directions
+          </a>
+          <a
+            href={BUSINESS.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-mono uppercase tracking-wider text-[#BEC7D1] hover:text-white underline underline-offset-4"
+          >
+            Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Legal & Back-to-top -->
+    <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#8692A2]">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span>© {currentYear} {BUSINESS.name}. All rights reserved.</span>
+        <span>·</span>
+        <a href="/privacy-policy/" class="hover:text-white transition-colors">
+          Privacy Policy
+        </a>
+        <span>·</span>
+        <span>
+          {BUSINESS.credit.prefix}{' '}
+          <strong class="font-medium text-[#BEC7D1]">{BUSINESS.credit.name}</strong>
+        </span>
+      </div>
+
+      <button
+        type="button"
+        id="back-to-top-btn"
+        class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#BEC7D1] hover:text-white transition-colors py-1.5"
+      >
+        Back to Top ↑
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const backTopBtn = document.getElementById('back-to-top-btn');
+  backTopBtn?.addEventListener('click', () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+</script>

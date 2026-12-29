@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import ContactCTA from '@/components/home/ContactCTA.astro';
+import { BUSINESS } from '@/config/business';
+import { getMachineryRegistry } from '@/lib/content/repository';
+import { SEO_CONFIG } from '@/config/seo';
+import { buildBreadcrumbSchema } from '@/lib/seo/schema';
+
+const { items: machineryItems, uploadedImages, infrastructureImages } = getMachineryRegistry();
+const siteUrl = (Astro.site?.toString() || SEO_CONFIG.siteUrl).replace(/\/$/, '');
+const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
+  { name: 'Home', href: '/' },
+  { name: 'Infrastructure', href: '/infrastructure/' }
+]);
+
+const DEPARTMENTS = [
+  {
+    code: 'DEPT 01',
+    name: 'Graphic Design & Pre-Press Desk',
+    summary:
+      'Dedicated workstation setup for artwork vectorisation, colour proofing, variable-data layout preparation, and CNC/laser cut-file setup.'
+  },
+  {
+    code: 'DEPT 02',
+    name: 'Commercial & Wide-Format Print',
+    summary:
+      'Workflow coverage for small-quantity digital colour printing, offset print runs, UV rigid board output, latex, eco-solvent, and sublimation.'
+  },
+  {
+    code: 'DEPT 03',
+    name: 'Routing, Laser Cutting & Sign Assembly',
+    summary:
+      'Dedicated substrate cutting, acrylic edge finishing, dimensional letter forming, and LED illumination assembly benches.'
+  },
+  {
+    code: 'DEPT 04',
+    name: 'On-Site Execution & Installation',
+    summary:
+      'Pune-Nagar Road dispatch team equipped for indoor graphic mounting, glass film application, and outdoor signage installation.'
+  }
+];
+---
+
+<BaseLayout
+  title="Workshop & Production Infrastructure in Pune"
+  description="Integrated design, printing, CNC routing, laser cutting, signage assembly, and site installation infrastructure at Umesh Enterprises, Pune."
+  extraSchemas={[breadcrumbSchema]}
+>
+  <section class="bg-[#090D13] text-[#F8FAFC] pt-[124px] pb-16 border-b border-[#26303D]">
+    <div class="ue-container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Infrastructure' }]} dark />
+      <p class="type-label text-[#E31E24] mb-3">{BUSINESS.address.shortFormatted}</p>
+      <h1 class="type-hero text-white">Infrastructure.</h1>
+      <p class="type-body-lg text-[#BEC7D1] max-w-2xl mt-5">
+        An integrated workflow uniting graphic pre-press, print production, laser and routing
+        fabrication, and field installation.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-[#F7F8FA] text-[#101318] py-16 md:py-24 border-b border-[#DCE1E8]">
+    <div class="ue-container grid md:grid-cols-2 gap-6">
+      {
+        DEPARTMENTS.map((dept) => (
+          <div class="bg-white border border-[#DCE1E8] p-7 rounded-[2px] space-y-3">
+            <span class="font-mono text-xs text-[#005AA5] font-semibold block">{dept.code}</span>
+            <h2 class="font-display text-3xl font-bold uppercase text-[#101318]">{dept.name}</h2>
+            <p class="type-body text-[#4E5766]">{dept.summary}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    {
+      machineryItems.length > 0 && (
+        <div class="ue-container pt-14">
+          <h2 class="type-sub-heading mb-6">Verified Equipment Registry</h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            {machineryItems.map((m) => (
+              <article class="bg-white border border-[#DCE1E8] p-6 rounded-[2px]">
+                <span class="font-mono text-xs text-[#E31E24]">{m.category}</span>
+                <h3 class="font-display text-2xl font-bold uppercase mt-1">{m.name}</h3>
+                <p class="text-sm text-[#4E5766] mt-2">{m.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      (uploadedImages.length > 0 || infrastructureImages.length > 0) && (
+        <div class="ue-container pt-14">
+          <h2 class="type-sub-heading mb-6">Workshop Photography</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[...infrastructureImages, ...uploadedImages].map((img) => (
+              <figure class="bg-white border border-[#DCE1E8] rounded-[2px] overflow-hidden">
+                <img
+                  src={img.src}
+                  alt="Umesh Enterprises workshop facility"
+                  width={img.width}
+                  height={img.height}
+                  loading="lazy"
+                  class="w-full aspect-[16/10] object-cover"
+                />
+              </figure>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

@@ -1,0 +1,360 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import ContactCTA from '@/components/home/ContactCTA.astro';
+import { getRelatedServices, SERVICES } from '@/data/services';
+import { getPortfolioShowcase } from '@/lib/content/repository';
+import { buildServiceWhatsAppLink } from '@/lib/utils/whatsapp';
+import { SEO_CONFIG } from '@/config/seo';
+import { buildBreadcrumbSchema, buildFAQSchema, buildServiceSchema } from '@/lib/seo/schema';
+import type { ServiceItem } from '@/types/services';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service }
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+}
+
+const { service } = Astro.props;
+const relatedServices = getRelatedServices(service.relatedSlugs);
+const waLink = buildServiceWhatsAppLink(service.name);
+const portfolio = getPortfolioShowcase();
+
+const slugToCategory: Record<string, string> = {
+  'corporate-branding': 'branding',
+  'signage-solutions': 'signage',
+  'printing-solutions': 'printing',
+  'graphic-design': 'designing',
+  'routing-laser-cutting': 'laser-cutting',
+  installation: 'installation'
+};
+
+const matchingImages = portfolio.images.filter(
+  (img) => img.category === slugToCategory[service.slug]
+);
+
+const siteUrl = (Astro.site?.toString() || SEO_CONFIG.siteUrl).replace(/\/$/, '');
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: 'Home', href: '/' },
+    { name: 'Services', href: '/services/' },
+    { name: service.name, href: `/services/${service.slug}/` }
+  ]),
+  buildServiceSchema(siteUrl, service),
+  buildFAQSchema(service.faqs)
+];
+
+const isDarkHero =
+  service.artDirectionTheme === 'illumination' ||
+  service.artDirectionTheme === 'precision' ||
+  service.artDirectionTheme === 'printflow';
+---
+
+<BaseLayout
+  title={service.seoTitle}
+  description={service.seoDescription}
+  ogImage={service.heroImage}
+  headerTheme={isDarkHero ? 'dark' : 'light'}
+  extraSchemas={schemas}
+>
+  <!-- Art-Directed Service Hero -->
+  <section
+    class:list={[
+      'pt-[116px] pb-16 md:pb-24 border-b',
+      isDarkHero
+        ? 'bg-[#090D13] text-[#F8FAFC] border-[#26303D]'
+        : 'bg-[#F7F8FA] text-[#101318] border-[#DCE1E8]'
+    ]}
+  >
+    <div class="ue-container">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Services', href: '/services/' },
+          { label: service.name }
+        ]}
+        dark={isDarkHero}
+      />
+
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-3">
+            <span class="font-mono text-xs font-semibold px-2.5 py-1 bg-[#E31E24] text-white rounded-[2px]">
+              SERVICE {service.index}
+            </span>
+            <span
+              class:list={[
+                'type-label',
+                isDarkHero ? 'text-[#BEC7D1]' : 'text-[#005AA5]'
+              ]}
+            >
+              Pune Production &amp; Execution
+            </span>
+          </div>
+
+          <h1 class="type-section-heading">{service.headline}</h1>
+
+          <p
+            class:list={[
+              'type-body-lg max-w-2xl',
+              isDarkHero ? 'text-[#DCE1E8]' : 'text-[#4E5766]'
+            ]}
+          >
+            {service.overview}
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a
+              href={`/request-quote/?service=${service.slug}`}
+              class="inline-flex items-center justify-center px-6 py-4 bg-[#E31E24] hover:bg-[#B81419] text-white font-mono text-xs font-semibold uppercase tracking-[0.12em] rounded-[2px] transition-colors touch-target"
+            >
+              Request {service.shortName} Quote →
+            </a>
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[
+                'inline-flex items-center justify-center px-6 py-4 border font-mono text-xs font-semibold uppercase tracking-[0.12em] rounded-[2px] transition-colors touch-target',
+                isDarkHero
+                  ? 'border-[#26303D] bg-[#121820] text-white hover:border-[#BEC7D1]'
+                  : 'border-[#101318] bg-white text-[#101318] hover:bg-[#101318] hover:text-white'
+              ]}
+            >
+              WhatsApp Enquiry
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <figure
+            class:list={[
+              'relative border rounded-[2px] overflow-hidden',
+              isDarkHero ? 'border-[#26303D] bg-[#121820]' : 'border-[#DCE1E8] bg-white'
+            ]}
+          >
+            <OptimizedImage
+              src={service.heroImage}
+              alt={service.heroImageAlt}
+              width={1400}
+              height={900}
+              eager
+              fetchpriority="high"
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              class="w-full aspect-[4/3] object-cover"
+            />
+            <figcaption
+              class:list={[
+                'px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider border-t',
+                isDarkHero
+                  ? 'bg-[#090D13] border-[#26303D] text-[#A6B2C2]'
+                  : 'bg-white border-[#DCE1E8] text-[#4E5766]'
+              ]}
+            >
+              {service.previewCaption}
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Offerings, Applications & Materials -->
+  <section class="bg-white text-[#101318] py-16 md:py-24 border-b border-[#DCE1E8]">
+    <div class="ue-container grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5 space-y-8">
+        <div>
+          <p class="type-label text-[#005AA5] mb-2">Service Scope</p>
+          <h2 class="type-sub-heading text-[#101318]">Available Offerings</h2>
+        </div>
+
+        <ul class="divide-y divide-[#DCE1E8] border-y border-[#DCE1E8]">
+          {
+            service.offerings.map((offering, idx) => (
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <span class="font-medium text-[#101318]">{offering}</span>
+                <span class="font-mono text-xs text-[#E31E24]">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7 space-y-10">
+        <div class="bg-[#F7F8FA] border border-[#DCE1E8] p-6 sm:p-8 rounded-[2px]">
+          <p class="type-label text-[#E31E24] mb-3">Real-World Applications</p>
+          <h3 class="font-display text-2xl font-bold uppercase text-[#101318] mb-4">
+            Where This Capability Delivers
+          </h3>
+          <ul class="space-y-3">
+            {
+              service.applications.map((app) => (
+                <li class="flex items-start gap-3 text-sm sm:text-base text-[#4E5766]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#005AA5] mt-2 shrink-0" aria-hidden="true" />
+                  <span>{app}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="border border-[#DCE1E8] p-6 rounded-[2px]">
+            <p class="type-label text-[#005AA5] mb-3">Typical Substrates &amp; Media</p>
+            <ul class="space-y-2 text-sm text-[#4E5766]">
+              {service.materials.map((mat) => <li class="border-b border-[#DCE1E8]/70 pb-2">{mat}</li>)}
+            </ul>
+          </div>
+
+          <div class="border border-[#DCE1E8] p-6 rounded-[2px]">
+            <p class="type-label text-[#005AA5] mb-3">Relevant Sectors</p>
+            <div class="flex flex-wrap gap-2">
+              {
+                service.industries.map((ind) => (
+                  <span class="px-3 py-1.5 bg-[#F7F8FA] border border-[#DCE1E8] font-mono text-xs text-[#101318] rounded-[2px]">
+                    {ind}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Execution Process -->
+  <section class="bg-[#F7F8FA] text-[#101318] py-16 md:py-24 border-b border-[#DCE1E8]">
+    <div class="ue-container">
+      <div class="max-w-2xl mb-10">
+        <p class="type-label text-[#E31E24] mb-2">Execution Workflow</p>
+        <h2 class="type-sub-heading text-[#101318]">
+          How We Deliver {service.shortName}
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {
+          service.process.map((step) => (
+            <div class="bg-white border border-[#DCE1E8] p-6 rounded-[2px] flex flex-col justify-between gap-4">
+              <div>
+                <span class="font-mono text-xs font-semibold text-[#005AA5] block mb-3">
+                  STEP {step.step}
+                </span>
+                <h3 class="font-display text-2xl font-bold uppercase text-[#101318]">
+                  {step.title}
+                </h3>
+                <p class="text-sm text-[#4E5766] mt-2 leading-relaxed">{step.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Gallery / Visuals -->
+  {
+    matchingImages.length > 0 && (
+      <section class="bg-white text-[#101318] py-16 border-b border-[#DCE1E8]">
+        <div class="ue-container">
+          <div class="flex items-center justify-between gap-4 mb-8">
+            <div>
+              <p class="type-label text-[#005AA5]">Visual Reference</p>
+              <h2 class="font-display text-3xl font-bold uppercase mt-1">
+                {service.shortName} Showcase
+              </h2>
+            </div>
+            <a
+              href="/projects/"
+              class="font-mono text-xs uppercase tracking-wider text-[#005AA5] hover:text-[#E31E24]"
+            >
+              All Projects →
+            </a>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {matchingImages.slice(0, 3).map((img) => (
+              <figure class="border border-[#DCE1E8] bg-[#F7F8FA] rounded-[2px] overflow-hidden">
+                <OptimizedImage
+                  src={img.src}
+                  alt={img.alt}
+                  width={img.width}
+                  height={img.height}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  class="w-full aspect-[16/10] object-cover"
+                />
+                {img.caption && (
+                  <figcaption class="px-4 py-2.5 text-xs font-mono text-[#4E5766] border-t border-[#DCE1E8] bg-white">
+                    {img.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Service FAQs -->
+  <section class="bg-white text-[#101318] py-16 md:py-24 border-b border-[#DCE1E8]">
+    <div class="ue-container max-w-4xl">
+      <p class="type-label text-[#E31E24] mb-2">Common Questions</p>
+      <h2 class="type-sub-heading text-[#101318] mb-8">{service.name} FAQs</h2>
+
+      <div class="divide-y divide-[#DCE1E8] border-y border-[#DCE1E8]">
+        {
+          service.faqs.map((faq) => (
+            <details class="group py-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer font-semibold text-base sm:text-lg text-[#101318] list-none">
+                <span>{faq.question}</span>
+                <span class="font-mono text-lg text-[#005AA5] group-open:rotate-45 transition-transform">
+                  +
+                </span>
+              </summary>
+              <p class="text-sm sm:text-base text-[#4E5766] mt-3 leading-relaxed pr-8">
+                {faq.answer}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="bg-[#F7F8FA] text-[#101318] py-16 border-b border-[#DCE1E8]">
+    <div class="ue-container">
+      <p class="type-label text-[#005AA5] mb-2">Complementary Capabilities</p>
+      <h2 class="font-display text-3xl font-bold uppercase mb-8">Related Services</h2>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        {
+          relatedServices.map((rel) => (
+            <a
+              href={`/services/${rel.slug}/`}
+              class="group block bg-white border border-[#DCE1E8] hover:border-[#005AA5] p-6 rounded-[2px] transition-colors"
+            >
+              <span class="font-mono text-xs text-[#E31E24] block mb-2">{rel.index}</span>
+              <h3 class="font-display text-2xl font-bold uppercase text-[#101318] group-hover:text-[#005AA5] transition-colors">
+                {rel.name}
+              </h3>
+              <p class="text-sm text-[#4E5766] mt-2">{rel.shortDescription}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

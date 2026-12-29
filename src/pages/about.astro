@@ -1,0 +1,139 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import ContactCTA from '@/components/home/ContactCTA.astro';
+import { BUSINESS } from '@/config/business';
+import { getYearsOfExperience } from '@/data/statistics';
+import { SEO_CONFIG } from '@/config/seo';
+import { buildBreadcrumbSchema } from '@/lib/seo/schema';
+
+const years = getYearsOfExperience();
+const siteUrl = (Astro.site?.toString() || SEO_CONFIG.siteUrl).replace(/\/$/, '');
+const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' }
+]);
+---
+
+<BaseLayout
+  title="About Umesh Enterprises — Est. January 2011 in Pune"
+  description="Established in January 2011 in Pune (originally as Lakshy Creation), Umesh Enterprises specialises in corporate branding, commercial printing, graphic design, signage, routing, laser cutting, and installation."
+  extraSchemas={[breadcrumbSchema]}
+>
+  <section class="bg-[#090D13] text-[#F8FAFC] pt-[124px] pb-16 md:pb-24 border-b border-[#26303D]">
+    <div class="ue-container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} dark />
+      <p class="type-label text-[#E31E24] mb-3">
+        Est. {BUSINESS.establishedLabel} · Formerly {BUSINESS.legacyName}
+      </p>
+      <h1 class="type-hero text-white max-w-5xl">
+        Built in Pune.<br />Creating Since 2011.
+      </h1>
+      <p class="type-body-lg text-[#BEC7D1] max-w-2xl mt-6">
+        {BUSINESS.overview}
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-[#F7F8FA] text-[#101318] py-16 md:py-24 border-b border-[#DCE1E8]">
+    <div class="ue-container grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-6 space-y-6">
+        <span class="type-label text-[#005AA5]">Our Evolution</span>
+        <h2 class="type-sub-heading text-[#101318]">
+          From Lakshy Creation to an Integrated Pune Branding Partner.
+        </h2>
+        <p class="type-body text-[#4E5766]">
+          When the business began in January {BUSINESS.establishedYear} under the name{' '}
+          <strong class="text-[#101318]">{BUSINESS.legacyName}</strong>, the focus was helping
+          local organisations communicate clearly through graphic design and commercial print.
+        </p>
+        <p class="type-body text-[#4E5766]">
+          As client spaces grew more demanding—requiring reception 3D signage, illuminated facades,
+          indoor/outdoor corporate branding, precision CNC routing, laser cutting, and reliable
+          site installation—we evolved into <strong class="text-[#101318]">{BUSINESS.name}</strong>{' '}
+          operating out of {BUSINESS.address.shortFormatted}.
+        </p>
+        <p class="type-body text-[#4E5766]">
+          Whether producing small-quantity digital colour prints, variable data mailers, business
+          cards, and brochures, or executing multi-layer LED architectural signage, our team supports
+          businesses from initial material consultation through final installation.
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 space-y-6">
+        <div class="bg-white border border-[#DCE1E8] p-8 rounded-[2px] grid sm:grid-cols-2 gap-6">
+          <div>
+            <span class="type-label text-[#4E5766]">Experience</span>
+            <p class="font-display text-6xl font-bold text-[#005AA5] mt-1">{years}+ Years</p>
+            <p class="text-xs font-mono text-[#4E5766] mt-1">Active since Jan 2011</p>
+          </div>
+          <div>
+            <span class="type-label text-[#4E5766]">Base</span>
+            <p class="font-display text-3xl font-bold text-[#101318] mt-1 uppercase">Pune, India</p>
+            <p class="text-xs text-[#4E5766] mt-1">{BUSINESS.address.formatted}</p>
+          </div>
+        </div>
+
+        <figure class="border border-[#DCE1E8] bg-white rounded-[2px] overflow-hidden">
+          <OptimizedImage
+            src="/media/services/corporate-branding.webp"
+            alt="Corporate architectural branding concept visual"
+            width={1400}
+            height={900}
+            sizes="(max-width: 1024px) 100vw, 48vw"
+            class="w-full aspect-[16/10] object-cover"
+          />
+          <figcaption class="px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-[#4E5766] border-t border-[#DCE1E8]">
+            Concept Visual — Environmental Corporate Branding
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white text-[#101318] py-16 md:py-24">
+    <div class="ue-container">
+      <div class="max-w-2xl mb-10">
+        <p class="type-label text-[#E31E24] mb-2">Core Principles</p>
+        <h2 class="type-sub-heading">How We Work With Clients</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="border border-[#DCE1E8] p-6 rounded-[2px]">
+          <span class="font-mono text-xs text-[#005AA5] font-semibold block mb-2">01</span>
+          <h3 class="font-display text-2xl font-bold uppercase">Material Honesty</h3>
+          <p class="text-sm text-[#4E5766] mt-2 leading-relaxed">
+            Matching substrates, ink systems, and hardware directly to indoor aesthetics or outdoor
+            weather exposure.
+          </p>
+        </div>
+        <div class="border border-[#DCE1E8] p-6 rounded-[2px]">
+          <span class="font-mono text-xs text-[#005AA5] font-semibold block mb-2">02</span>
+          <h3 class="font-display text-2xl font-bold uppercase">Print &amp; Cut Precision</h3>
+          <p class="text-sm text-[#4E5766] mt-2 leading-relaxed">
+            Artwork prepared with production tolerances, clean bleeds, and accurate CNC/laser vector
+            geometry.
+          </p>
+        </div>
+        <div class="border border-[#DCE1E8] p-6 rounded-[2px]">
+          <span class="font-mono text-xs text-[#005AA5] font-semibold block mb-2">03</span>
+          <h3 class="font-display text-2xl font-bold uppercase">Flexible Print Runs</h3>
+          <p class="text-sm text-[#4E5766] mt-2 leading-relaxed">
+            Supporting urgent small-quantity digital prints as comfortably as bulk offset and
+            multi-site rollouts.
+          </p>
+        </div>
+        <div class="border border-[#DCE1E8] p-6 rounded-[2px]">
+          <span class="font-mono text-xs text-[#005AA5] font-semibold block mb-2">04</span>
+          <h3 class="font-display text-2xl font-bold uppercase">Accountable Execution</h3>
+          <p class="text-sm text-[#4E5766] mt-2 leading-relaxed">
+            Single-point coordination from initial enquiry through final on-site installation in
+            Pune.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Umesh Enterprises — Brand & Design System Tokens
+   Authoritative Palette Extracted from 152 x 62 px_UE Logo.png
+   ========================================================================== */
+
+:root {
+  /* Extracted Logo Colours */
+  --brand-red: #e31e24;
+  --brand-red-dark: #b81419;
+  --brand-blue: #005aa5;
+  --brand-blue-dark: #003d73;
+  --brand-charcoal: #2b2a29;
+
+  /* Editorial Surfaces */
+  --background-light: #f7f8fa;
+  --background-white: #ffffff;
+  --background-dark: #090d13;
+  --background-graphite: #121820;
+  --surface-elevated: #18212c;
+
+  /* Typography Ink */
+  --text-primary: #101318;
+  --text-secondary: #4e5766;
+  --text-muted: #687385;
+  --text-light: #f8fafc;
+  --text-light-muted: #a6b2c2;
+
+  /* Architectural Borders & Fabrication Materials */
+  --border-light: #dce1e8;
+  --border-dark: #26303d;
+  --metal-silver: #bec7d1;
+  --metal-steel: #8692a2;
+
+  /* Motion & Layout */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sharp: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-micro: 200ms;
+  --duration-reveal: 650ms;
+  --duration-stage: 1000ms;
+
+  --container-max: 1440px;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --header-height: 76px;
+}

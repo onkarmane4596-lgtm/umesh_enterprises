@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import ProjectGallery from '@/components/projects/ProjectGallery';
+import ContactCTA from '@/components/home/ContactCTA.astro';
+import { getPortfolioShowcase } from '@/lib/content/repository';
+import { SEO_CONFIG } from '@/config/seo';
+import { buildBreadcrumbSchema } from '@/lib/seo/schema';
+
+const portfolio = getPortfolioShowcase();
+const siteUrl = (Astro.site?.toString() || SEO_CONFIG.siteUrl).replace(/\/$/, '');
+const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
+  { name: 'Home', href: '/' },
+  { name: 'Our Work', href: '/projects/' }
+]);
+---
+
+<BaseLayout
+  title="Our Work & Production Gallery"
+  description="Explore Umesh Enterprises' corporate branding, 3D LED signage, commercial printing, CNC routing, laser cutting, and installation portfolio in Pune."
+  extraSchemas={[breadcrumbSchema]}
+>
+  <section class="bg-[#090D13] text-[#F8FAFC] pt-[124px] pb-16 border-b border-[#26303D]">
+    <div class="ue-container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Our Work' }]} dark />
+      <p class="type-label text-[#E31E24] mb-3">
+        {portfolio.isRealWorkAvailable ? 'Completed Projects & Gallery' : 'Production Showcase'}
+      </p>
+      <h1 class="type-hero text-white">Our Work.</h1>
+      <p class="type-body-lg text-[#BEC7D1] max-w-2xl mt-5">
+        Filter across corporate branding, signage, commercial print, graphic design, laser
+        cutting, and on-site execution.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-[#F7F8FA] text-[#101318] py-14 md:py-20">
+    <div class="ue-container">
+      <ProjectGallery
+        client:load
+        isRealWorkAvailable={portfolio.isRealWorkAvailable}
+        projects={portfolio.projects}
+        images={portfolio.images}
+      />
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

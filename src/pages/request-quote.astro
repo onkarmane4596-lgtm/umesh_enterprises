@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import QuoteForm from '@/components/forms/QuoteForm';
+import { BUSINESS } from '@/config/business';
+import { SEO_CONFIG } from '@/config/seo';
+import { buildBreadcrumbSchema } from '@/lib/seo/schema';
+
+const siteUrl = (Astro.site?.toString() || SEO_CONFIG.siteUrl).replace(/\/$/, '');
+const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
+  { name: 'Home', href: '/' },
+  { name: 'Request a Quote', href: '/request-quote/' }
+]);
+---
+
+<BaseLayout
+  title="Request a Quotation — Branding, Printing & Signage Pune"
+  description="Request a custom quotation from Umesh Enterprises in Pune for corporate branding, 3D LED signage, digital or offset printing, graphic design, laser cutting, and installation."
+  extraSchemas={[breadcrumbSchema]}
+>
+  <section class="bg-[#090D13] text-[#F8FAFC] pt-[124px] pb-14 border-b border-[#26303D]">
+    <div class="ue-container">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Request a Quote' }]} dark />
+      <p class="type-label text-[#E31E24] mb-3">Fast Estimation · Pune Workshop</p>
+      <h1 class="type-hero text-white">Request a Quote.</h1>
+      <p class="type-body-lg text-[#BEC7D1] max-w-2xl mt-4">
+        Select your required service below to reveal relevant specification fields and send a
+        complete brief to our team.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-[#F7F8FA] text-[#101318] py-14 md:py-20">
+    <div class="ue-container grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-8">
+        <QuoteForm client:load />
+      </div>
+
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="bg-[#090D13] text-white border border-[#26303D] p-7 rounded-[2px] space-y-5">
+          <span class="type-label text-[#E31E24]">Direct Assistance</span>
+          <h2 class="font-display text-3xl font-bold uppercase">Prefer Calling Directly?</h2>
+          <p class="text-sm text-[#BEC7D1] leading-relaxed">
+            Speak directly with our Pune desk for urgent print runs, material advice, or site
+            measurement scheduling.
+          </p>
+          <div class="space-y-2 pt-2 border-t border-[#26303D]">
+            <a
+              href={BUSINESS.phoneHref}
+              class="block font-mono text-lg font-semibold text-white hover:text-[#E31E24]"
+            >
+              {BUSINESS.phoneDisplay}
+            </a>
+            <a
+              href={BUSINESS.emailHref}
+              class="block text-sm text-[#A6B2C2] hover:text-white break-all"
+            >
+              {BUSINESS.email}
+            </a>
+          </div>
+          <p class="text-xs font-mono text-[#8692A2] pt-2">
+            {BUSINESS.address.formatted}
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

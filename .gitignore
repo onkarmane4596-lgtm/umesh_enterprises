@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Astro & Build
+dist/
+.astro/
+.vercel/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Generated media cache (regenerated on build via assets:optimize)
+public/media/generated/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

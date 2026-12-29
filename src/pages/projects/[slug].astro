@@ -1,0 +1,162 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import ContactCTA from '@/components/home/ContactCTA.astro';
+import { getPublishedProjects } from '@/lib/content/repository';
+import { buildProjectWhatsAppLink } from '@/lib/utils/whatsapp';
+import { SEO_CONFIG } from '@/config/seo';
+import { buildBreadcrumbSchema } from '@/lib/seo/schema';
+import type { ProjectItem } from '@/types/project';
+
+export function getStaticPaths() {
+  const projects = getPublishedProjects().filter((p) => p.hasFullCaseStudy);
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+}
+
+interface Props {
+  project: ProjectItem;
+}
+
+const { project } = Astro.props;
+const waLink = buildProjectWhatsAppLink(project.title);
+const siteUrl = (Astro.site?.toString() || SEO_CONFIG.siteUrl).replace(/\/$/, '');
+const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
+  { name: 'Home', href: '/' },
+  { name: 'Our Work', href: '/projects/' },
+  { name: project.title, href: `/projects/${project.slug}/` }
+]);
+---
+
+<BaseLayout
+  title={project.seoTitle || project.title}
+  description={project.seoDescription || project.shortDescription}
+  ogImage={project.coverImage.src}
+  extraSchemas={[breadcrumbSchema]}
+>
+  <section class="bg-[#F7F8FA] text-[#101318] pt-[116px] pb-16 border-b border-[#DCE1E8]">
+    <div class="ue-container">
+      <Breadcrumbs
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Our Work', href: '/projects/' },
+          { label: project.title }
+        ]}
+      />
+      <p class="type-label text-[#E31E24] mb-2">
+        {project.categoryLabel}
+        {project.location ? ` · ${project.location}` : ''}
+        {project.year ? ` · ${project.year}` : ''}
+      </p>
+      <h1 class="type-section-heading text-[#101318] max-w-4xl">{project.title}</h1>
+      {
+        project.shortDescription && (
+          <p class="type-body-lg text-[#4E5766] max-w-2xl mt-4">{project.shortDescription}</p>
+        )
+      }
+
+      <div class="mt-8 border border-[#DCE1E8] bg-white rounded-[2px] overflow-hidden">
+        <OptimizedImage
+          src={project.coverImage.src}
+          alt={project.coverImage.alt}
+          width={project.coverImage.width}
+          height={project.coverImage.height}
+          eager
+          fetchpriority="high"
+          sizes="100vw"
+          class="w-full max-h-[640px] object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white text-[#101318] py-16">
+    <div class="ue-container grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-8 space-y-6">
+        {
+          project.description && (
+            <div>
+              <h2 class="type-sub-heading mb-3">Project Overview</h2>
+              <p class="type-body text-[#4E5766]">{project.description}</p>
+            </div>
+          )
+        }
+        {
+          project.challenge && (
+            <div>
+              <h3 class="font-display text-2xl font-bold uppercase mb-2">Requirement</h3>
+              <p class="type-body text-[#4E5766]">{project.challenge}</p>
+            </div>
+          )
+        }
+        {
+          project.solution && (
+            <div>
+              <h3 class="font-display text-2xl font-bold uppercase mb-2">Execution</h3>
+              <p class="type-body text-[#4E5766]">{project.solution}</p>
+            </div>
+          )
+        }
+      </div>
+
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="bg-[#F7F8FA] border border-[#DCE1E8] p-6 rounded-[2px] space-y-4">
+          {
+            project.clientName && (
+              <div>
+                <span class="type-label text-[#4E5766] block">Client</span>
+                <p class="font-semibold mt-1">{project.clientName}</p>
+              </div>
+            )
+          }
+          {
+            project.materials && project.materials.length > 0 && (
+              <div>
+                <span class="type-label text-[#4E5766] block mb-2">Materials</span>
+                <div class="flex flex-wrap gap-1.5">
+                  {project.materials.map((mat) => (
+                    <span class="px-2.5 py-1 bg-white border border-[#DCE1E8] font-mono text-xs rounded-[2px]">
+                      {mat}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block text-center w-full py-3.5 bg-[#E31E24] hover:bg-[#B81419] text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-[2px]"
+          >
+            Enquire About Similar Project →
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    {
+      project.gallery.length > 1 && (
+        <div class="ue-container grid sm:grid-cols-2 gap-6 pt-12">
+          {project.gallery.slice(1).map((img) => (
+            <figure class="border border-[#DCE1E8] rounded-[2px] overflow-hidden">
+              <OptimizedImage
+                src={img.src}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                class="w-full aspect-[16/10] object-cover"
+              />
+            </figure>
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

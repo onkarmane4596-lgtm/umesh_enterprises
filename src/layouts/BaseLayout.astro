@@ -1,0 +1,81 @@
+---
+import '@/styles/global.css';
+import SEO from '@/components/seo/SEO.astro';
+import StructuredData from '@/components/seo/StructuredData.astro';
+import Header from '@/components/common/Header.astro';
+import Footer from '@/components/common/Footer.astro';
+import FloatingWhatsApp from '@/components/common/FloatingWhatsApp.astro';
+import { SEO_CONFIG } from '@/config/seo';
+import {
+  buildLocalBusinessSchema,
+  buildOrganizationSchema,
+  buildWebSiteSchema
+} from '@/lib/seo/schema';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  keywords?: string[];
+  headerTheme?: 'dark' | 'light';
+  extraSchemas?: Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage,
+  noindex = false,
+  keywords,
+  headerTheme = 'light',
+  extraSchemas = []
+} = Astro.props;
+
+const siteUrl = (Astro.site?.toString() || SEO_CONFIG.siteUrl).replace(/\/$/, '');
+const schemas = [
+  buildOrganizationSchema(siteUrl),
+  buildLocalBusinessSchema(siteUrl),
+  buildWebSiteSchema(siteUrl),
+  ...extraSchemas
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090D13" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/favicon/apple-touch-icon.png" />
+    <SEO
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      ogImage={ogImage}
+      noindex={noindex}
+      keywords={keywords}
+    />
+    <StructuredData schemas={schemas} />
+  </head>
+  <body class="bg-[var(--background-light)] text-[var(--text-primary)] antialiased">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <Header theme={headerTheme} currentPath={Astro.url.pathname} />
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <FloatingWhatsApp />
+
+    <script>
+      import { initSmoothScroll } from '@/scripts/smoothScroll';
+      initSmoothScroll();
+    </script>
+  </body>
+</html>
