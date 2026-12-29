@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import Lead from '@/components/inside/Lead.astro';
 import OptimizedImage from '@/components/common/OptimizedImage.astro';
-import ContactCTA from '@/components/home/ContactCTA.astro';
 import { SERVICES } from '@/data/services';
 import { SEO_CONFIG } from '@/config/seo';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';
@@ -19,88 +18,44 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
   description="Explore Umesh Enterprises' six core disciplines in Pune: Corporate Branding, Signage Solutions, Commercial Printing, Graphic Design, CNC Routing & Laser Cutting, and On-Site Installation."
   extraSchemas={[breadcrumbSchema]}
 >
-  <section class="bg-[#090D13] text-[#F8FAFC] pt-[124px] pb-16 md:pb-24 border-b border-[#26303D]">
-    <div class="ue-container">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} dark />
-      <p class="type-label text-[#E31E24] mb-3">Six Integrated Disciplines</p>
-      <h1 class="type-hero text-white max-w-5xl">
-        Concept Through Installation.
-      </h1>
-      <p class="type-body-lg text-[#BEC7D1] max-w-2xl mt-6">
-        Every phase of physical brand execution—from vector graphic artwork and commercial digital
-        or offset print to laser fabrication and site mounting—coordinated under one Pune team.
-      </p>
+  <Lead page="Services" title="Our services" intro="Choose a service to explore materials, see how it works and request a quote from our Pune team." />
+  <section class="in-white pb-16 md:pb-28" aria-label="Browse services">
+    <div class="ue-container service-index">
+      {SERVICES.map((s, i) => (
+        <a class="service-tile in-reel" href={'/services/'+s.slug+'/'}>
+          <div class="in-photo">
+            <OptimizedImage src={s.heroImage} alt={s.heroImageAlt} width={1200} height={850} sizes="(max-width:720px) 100vw, 55vw" eager={i<2} fetchpriority={i===0?'high':undefined} />
+          </div>
+          <div class="tile-info">
+            <span class="type-label">{s.index} / 06</span>
+            <h2 class="in-name">{s.name}</h2>
+            <span class="tile-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      ))}
     </div>
+    <div class="ue-container"><p class="in-note">Service illustrations · Concept visuals</p></div>
   </section>
-
-  <section class="bg-[#F7F8FA] text-[#101318] py-16 md:py-24">
-    <div class="ue-container space-y-12">
-      {
-        SERVICES.map((srv, idx) => (
-          <article class="bg-white border border-[#DCE1E8] rounded-[2px] overflow-hidden grid lg:grid-cols-12">
-            <div
-              class:list={[
-                'lg:col-span-5 relative bg-[#121820] overflow-hidden',
-                idx % 2 === 1 ? 'lg:order-2' : ''
-              ]}
-            >
-              <OptimizedImage
-                src={srv.heroImage}
-                alt={srv.heroImageAlt}
-                width={1200}
-                height={900}
-                eager={idx === 0}
-                fetchpriority={idx === 0 ? 'high' : undefined}
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                class="w-full h-full min-h-[260px] object-cover"
-              />
-              <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#090D13]/85 text-white font-mono text-[10px] uppercase tracking-wider border border-[#26303D]">
-                {srv.index} · Concept Visual
-              </span>
-            </div>
-
-            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-6">
-              <div>
-                <div class="flex items-center justify-between gap-4 mb-2">
-                  <span class="type-label text-[#E31E24]">Service {srv.index}</span>
-                  <span class="font-mono text-xs text-[#4E5766]">
-                    {srv.offerings.length} Specialisations
-                  </span>
-                </div>
-                <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-[#101318]">
-                  {srv.name}
-                </h2>
-                <p class="type-body text-[#4E5766] mt-3 max-w-2xl">{srv.overview}</p>
-
-                <div class="flex flex-wrap gap-2 mt-5">
-                  {srv.offerings.map((item) => (
-                    <span class="px-2.5 py-1 bg-[#F7F8FA] border border-[#DCE1E8] font-mono text-[11px] text-[#101318] rounded-[2px]">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div class="pt-5 border-t border-[#DCE1E8] flex flex-wrap items-center gap-3">
-                <a
-                  href={`/services/${srv.slug}/`}
-                  class="inline-flex items-center gap-2 px-5 py-3 bg-[#090D13] hover:bg-[#005AA5] text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-[2px] transition-colors touch-target"
-                >
-                  Explore {srv.shortName} →
-                </a>
-                <a
-                  href={`/request-quote/?service=${srv.slug}`}
-                  class="inline-flex items-center gap-2 px-5 py-3 bg-[#E31E24] hover:bg-[#B81419] text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-[2px] transition-colors touch-target"
-                >
-                  Get a Quote
-                </a>
-              </div>
-            </div>
-          </article>
-        ))
-      }
+  <aside class="ue-container in-band in-split">
+    <h2 class="in-display">Need more than one service<span>?</span></h2>
+    <div><p class="in-copy">For a new shop, office or event, send one brief with the signs, graphics and printed pieces you need. Include the site location and opening date if you know them.</p>
+      <div class="in-actions"><a href="/request-quote/?service=general" class="in-button">Start a combined quote</a><a href="/industries/" class="in-text">Browse by industry</a></div>
     </div>
-  </section>
-
-  <ContactCTA />
+  </aside>
+  <style>
+    .service-index { display:grid; gap:1rem; }
+    .service-tile { position:relative; color:white; overflow:hidden; background:#090d13; display:flex; align-items:flex-end; min-height:clamp(245px,71vw,400px); padding:clamp(1.25rem,2.5vw,2.8rem); isolation:isolate; }
+    .service-tile .in-photo, .service-tile::after { position:absolute; inset:0; z-index:-2; }
+    .service-tile::after { z-index:-1; content:''; background:linear-gradient(0deg,#050c15ed,#050c1588 35%, transparent 78%); }
+    .tile-info { display:grid; grid-template-columns:1fr auto; width:100%; align-items:end; gap:.4rem .8rem; }
+    .tile-info .type-label { grid-column:1/-1; }
+    .tile-info .in-name { font-size:clamp(2.1rem,4vw,4.8rem); }
+    .tile-arrow { display:grid; place-items:center; width:44px; height:44px; font:1.5rem system-ui; border:1px solid #fffa; border-radius:50%; }
+    .service-tile:is(:hover,:focus-visible) .tile-arrow { background:var(--brand-red); border-color:var(--brand-red); }
+    @media(min-width:721px) {
+      .service-index { grid-template-columns:repeat(12,minmax(0,1fr)); gap:1.4vw; }
+      .service-tile { grid-column:span 5; min-height:clamp(310px,30vw,480px); }
+      .service-tile:nth-child(4n+1),.service-tile:nth-child(4n) { grid-column:span 7; }
+    }
+  </style>
 </BaseLayout>

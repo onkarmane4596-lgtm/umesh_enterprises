@@ -47,6 +47,8 @@ export const quoteFormSchema = z.object({
   brandingType: z.string().trim().optional(),
   locationCount: z.string().trim().optional(),
   surfaceDetails: z.string().trim().optional()
+}).refine(data => data.preferredContactMethod !== 'email' || !!data.email, {
+  path: ['email'], message: 'Enter an email address if you prefer an email reply.'
 });
 
 export type QuoteFormValues = z.infer<typeof quoteFormSchema>;

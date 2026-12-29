@@ -1,36 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Lead from '@/components/inside/Lead.astro';
 ---
-
-<BaseLayout title="Page Not Found" noindex>
-  <section class="bg-[#090D13] text-[#F8FAFC] min-h-[75svh] flex items-center pt-[100px] pb-20">
-    <div class="ue-container space-y-6">
-      <p class="type-label text-[#E31E24]">Error 404 · Route Not Found</p>
-      <h1 class="type-hero text-white">Off the Grid.</h1>
-      <p class="type-body-lg text-[#BEC7D1] max-w-xl">
-        The page you requested could not be found. Return to the homepage or jump directly to our
-        services and quotation desk.
-      </p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a
-          href="/"
-          class="px-6 py-3.5 bg-[#E31E24] hover:bg-[#B81419] text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-[2px]"
-        >
-          Back to Home →
-        </a>
-        <a
-          href="/services/"
-          class="px-6 py-3.5 border border-[#26303D] bg-[#121820] text-white font-mono text-xs uppercase tracking-wider rounded-[2px]"
-        >
-          Explore Services
-        </a>
-        <a
-          href="/request-quote/"
-          class="px-6 py-3.5 border border-[#26303D] bg-[#121820] text-white font-mono text-xs uppercase tracking-wider rounded-[2px]"
-        >
-          Request a Quote
-        </a>
-      </div>
-    </div>
-  </section>
+<BaseLayout title="Page not found" noindex>
+  <Lead page="Error 404" title="Page not found" image="/media/hero/hero-signage.webp" alt="Dimensional sign at dusk" intro="This address doesn’t lead to a page. Try our service directory or return to the homepage.">
+    <a class="in-button" href="/">Back to home</a><a class="in-text" href="/services/">Our services</a>
+  </Lead>
 </BaseLayout>

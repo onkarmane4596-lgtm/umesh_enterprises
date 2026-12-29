@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
-import ContactCTA from '@/components/home/ContactCTA.astro';
+import Lead from '@/components/inside/Lead.astro';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
 import { BUSINESS } from '@/config/business';
 import { getMachineryRegistry } from '@/lib/content/repository';
 import { SEO_CONFIG } from '@/config/seo';
@@ -14,103 +14,52 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
   { name: 'Infrastructure', href: '/infrastructure/' }
 ]);
 
-const DEPARTMENTS = [
-  {
-    code: 'DEPT 01',
-    name: 'Graphic Design & Pre-Press Desk',
-    summary:
-      'Dedicated workstation setup for artwork vectorisation, colour proofing, variable-data layout preparation, and CNC/laser cut-file setup.'
-  },
-  {
-    code: 'DEPT 02',
-    name: 'Commercial & Wide-Format Print',
-    summary:
-      'Workflow coverage for small-quantity digital colour printing, offset print runs, UV rigid board output, latex, eco-solvent, and sublimation.'
-  },
-  {
-    code: 'DEPT 03',
-    name: 'Routing, Laser Cutting & Sign Assembly',
-    summary:
-      'Dedicated substrate cutting, acrylic edge finishing, dimensional letter forming, and LED illumination assembly benches.'
-  },
-  {
-    code: 'DEPT 04',
-    name: 'On-Site Execution & Installation',
-    summary:
-      'Pune-Nagar Road dispatch team equipped for indoor graphic mounting, glass film application, and outdoor signage installation.'
-  }
-];
+const steps = [
+  ['Artwork and proofing','We check the artwork at its finished size, prepare the outlines for cutting and proof colours before printing.','/media/services/graphic-design.webp','graphic-design','Design'],
+  ['Print production','A brochure and an outdoor panel need different inks and surfaces. We match the print method to the material, quantity and where it will be used.','/media/hero/hero-printing.webp','printing-solutions','Printing'],
+  ['Cutting and assembly','We cut shapes from the prepared outlines, finish the edges and assemble the face, sides and lighting of dimensional signs.','/media/hero/hero-laser.webp','routing-laser-cutting','Cutting'],
+  ['On-site installation','Our team checks the mounting surface, aligns the artwork and fits each sign or graphic in place.','/media/services/installation.webp','installation','Installation']
+] as const;
+const photos = [...infrastructureImages, ...uploadedImages];
 ---
-
-<BaseLayout
-  title="Workshop & Production Infrastructure in Pune"
-  description="Integrated design, printing, CNC routing, laser cutting, signage assembly, and site installation infrastructure at Umesh Enterprises, Pune."
-  extraSchemas={[breadcrumbSchema]}
->
-  <section class="bg-[#090D13] text-[#F8FAFC] pt-[124px] pb-16 border-b border-[#26303D]">
-    <div class="ue-container">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Infrastructure' }]} dark />
-      <p class="type-label text-[#E31E24] mb-3">{BUSINESS.address.shortFormatted}</p>
-      <h1 class="type-hero text-white">Infrastructure.</h1>
-      <p class="type-body-lg text-[#BEC7D1] max-w-2xl mt-5">
-        An integrated workflow uniting graphic pre-press, print production, laser and routing
-        fabrication, and field installation.
-      </p>
+<BaseLayout title="Workshop & Production Infrastructure in Pune" description="Explore design, print production, CNC routing, laser cutting and signage installation at Umesh Enterprises in Pune." extraSchemas={[breadcrumbSchema]}>
+  <Lead page="Infrastructure" title="Inside the workshop" image="/media/hero/hero-laser.webp" alt="Laser cutting a sheet" caption="Laser cutting concept"
+    intro="Follow a job from the artwork desk to the final installation.">
+    <a class="in-button" href="#production">See the process</a><a href="/contact/" class="in-text">Visit us in Pune</a>
+  </Lead>
+  <section id="production" class="in-white">
+    <div class="ue-container in-band">
+      <p class="in-mark">{BUSINESS.address.shortFormatted}</p>
+      <h2 class="in-display">From file to fitting<span>.</span></h2>
+      {steps.map(([title,desc,src,slug,label],i)=>(
+        <article class="station in-reel">
+          <figure><div class="in-photo"><OptimizedImage src={src} alt={title+' concept'} width={1200} height={800} sizes="(min-width:850px) 48vw,100vw" /></div>
+            <figcaption class="in-note">{label} · Concept visual</figcaption>
+          </figure>
+          <div>
+            <span class="in-mark">Step 0{i+1} / 04</span>
+            <h3 class="in-name">{title}</h3>
+            <p class="in-copy mt-4">{desc}</p>
+            <a href={'/services/'+slug+'/'} class="in-text mt-3">Explore {label.toLowerCase()}</a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
-
-  <section class="bg-[#F7F8FA] text-[#101318] py-16 md:py-24 border-b border-[#DCE1E8]">
-    <div class="ue-container grid md:grid-cols-2 gap-6">
-      {
-        DEPARTMENTS.map((dept) => (
-          <div class="bg-white border border-[#DCE1E8] p-7 rounded-[2px] space-y-3">
-            <span class="font-mono text-xs text-[#005AA5] font-semibold block">{dept.code}</span>
-            <h2 class="font-display text-3xl font-bold uppercase text-[#101318]">{dept.name}</h2>
-            <p class="type-body text-[#4E5766]">{dept.summary}</p>
-          </div>
-        ))
-      }
-    </div>
-
-    {
-      machineryItems.length > 0 && (
-        <div class="ue-container pt-14">
-          <h2 class="type-sub-heading mb-6">Verified Equipment Registry</h2>
-          <div class="grid md:grid-cols-3 gap-6">
-            {machineryItems.map((m) => (
-              <article class="bg-white border border-[#DCE1E8] p-6 rounded-[2px]">
-                <span class="font-mono text-xs text-[#E31E24]">{m.category}</span>
-                <h3 class="font-display text-2xl font-bold uppercase mt-1">{m.name}</h3>
-                <p class="text-sm text-[#4E5766] mt-2">{m.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      )
+  {machineryItems.length>0 && <section class="ue-container in-band">
+    <h2 class="in-display mb-8">Equipment<span>.</span></h2>
+    <div class="in-list">{machineryItems.map(m=><details class="in-row"><summary>{m.name}</summary><p class="in-copy">{m.category} · {m.description}</p></details>)}</div>
+  </section>}
+  {photos.length>0 && <section class="ue-container in-band">
+    <h2 class="in-display mb-8">On the workshop floor<span>.</span></h2>
+    <div class="in-mosaic">{photos.map(img=><figure class="in-photo"><OptimizedImage src={img.src} width={img.width} height={img.height} alt="Umesh Enterprises workshop" /></figure>)}</div>
+  </section>}
+  <style>
+    .station { display:grid; gap:1.5rem; align-items:center; margin-top:clamp(2.5rem,5vw,5rem); }
+    .station .in-photo { aspect-ratio:1.55; }
+    @media(min-width:850px){
+      .station { grid-template-columns:1fr 1fr; gap:7vw; }
+      .station:nth-of-type(even) figure { order:1; }
     }
-
-    {
-      (uploadedImages.length > 0 || infrastructureImages.length > 0) && (
-        <div class="ue-container pt-14">
-          <h2 class="type-sub-heading mb-6">Workshop Photography</h2>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[...infrastructureImages, ...uploadedImages].map((img) => (
-              <figure class="bg-white border border-[#DCE1E8] rounded-[2px] overflow-hidden">
-                <img
-                  src={img.src}
-                  alt="Umesh Enterprises workshop facility"
-                  width={img.width}
-                  height={img.height}
-                  loading="lazy"
-                  class="w-full aspect-[16/10] object-cover"
-                />
-              </figure>
-            ))}
-          </div>
-        </div>
-      )
-    }
-  </section>
-
-  <ContactCTA />
+  </style>
 </BaseLayout>

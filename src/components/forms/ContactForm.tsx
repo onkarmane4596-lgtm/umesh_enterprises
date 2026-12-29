@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, Mail, MessageCircle } from 'lucide-react';
+import Review, { type Draft } from './Review';
 import { BUSINESS } from '@/config/business';
 import {
   contactFormSchema,
@@ -11,11 +11,7 @@ import {
 import { buildWhatsAppLink } from '@/lib/utils/whatsapp';
 
 export default function ContactForm() {
-  const [readyLinks, setReadyLinks] = useState<{
-    whatsappUrl: string;
-    mailtoUrl: string;
-    fullName: string;
-  } | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
 
   const {
     register,
@@ -37,7 +33,6 @@ export default function ContactForm() {
       values.companyName ? `Company: ${values.companyName}` : '',
       `Mobile: ${values.mobileNumber}`,
       values.email ? `Email: ${values.email}` : '',
-      `Preferred Contact: ${values.preferredContactMethod.toUpperCase()}`,
       '',
       values.message
     ]
@@ -47,11 +42,7 @@ export default function ContactForm() {
     const whatsappUrl = buildWhatsAppLink(messageBody);
     const mailtoUrl = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(messageBody)}`;
 
-    setReadyLinks({
-      whatsappUrl,
-      mailtoUrl,
-      fullName: values.fullName
-    });
+    setDraft({message:messageBody, whatsappUrl, mailtoUrl});
   };
 
   const inputClass =
@@ -59,54 +50,13 @@ export default function ContactForm() {
   const labelClass = 'block text-sm font-semibold text-[#101318] mb-1.5';
   const errorClass = 'mt-1.5 text-xs font-medium text-[#B81419]';
 
+  if (draft) return <Review draft={draft} edit={()=>{
+    setDraft(null);
+    requestAnimationFrame(()=>document.getElementById('contact-name')?.focus());
+  }} />;
   return (
-    <div className="bg-white border border-[#DCE1E8] p-6 sm:p-8 rounded-[2px]">
-      {readyLinks ? (
-        <div role="status" aria-live="polite" className="space-y-5">
-          <div className="flex items-start gap-3 text-[#005AA5]">
-            <CheckCircle2 className="w-6 h-6 shrink-0 mt-0.5" aria-hidden="true" />
-            <div>
-              <h3 className="font-display text-2xl font-bold uppercase text-[#101318]">
-                Enquiry Ready to Send
-              </h3>
-              <p className="text-sm text-[#4E5766] mt-1">
-                Thank you, {readyLinks.fullName}. Dispatch your enquiry directly via WhatsApp or
-                Email below:
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={readyLinks.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3.5 bg-[#25D366] text-[#090D13] font-mono text-xs font-bold uppercase tracking-wider rounded-[2px] touch-target"
-            >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              Send on WhatsApp →
-            </a>
-            <a
-              href={readyLinks.mailtoUrl}
-              className="inline-flex items-center gap-2 px-5 py-3.5 bg-[#090D13] text-white font-mono text-xs font-semibold uppercase tracking-wider rounded-[2px] touch-target"
-            >
-              <Mail className="w-4 h-4" aria-hidden="true" />
-              Send via Email
-            </a>
-            <button
-              type="button"
-              onClick={() => setReadyLinks(null)}
-              className="px-4 py-3.5 border border-[#DCE1E8] font-mono text-xs uppercase rounded-[2px]"
-            >
-              Edit
-            </button>
-          </div>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-          <h2 className="font-display text-3xl font-bold uppercase text-[#101318] border-b border-[#DCE1E8] pb-3">
-            Send a Message
-          </h2>
-
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="brief-form space-y-5">
+      <h2 className="in-name">Send a message</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="contact-name" className={labelClass}>
@@ -117,11 +67,11 @@ export default function ContactForm() {
                 type="text"
                 autoComplete="name"
                 required
-                aria-invalid={Boolean(errors.fullName)}
+                aria-invalid={Boolean(errors.fullName)} aria-describedby={errors.fullName ? 'err-fullName' : undefined}
                 {...register('fullName')}
                 className={inputClass}
               />
-              {errors.fullName && <p className={errorClass}>{errors.fullName.message}</p>}
+              {errors.fullName && <p id="err-fullName" className={errorClass}>{errors.fullName.message}</p>}
             </div>
 
             <div>
@@ -148,7 +98,7 @@ export default function ContactForm() {
                 autoComplete="tel"
                 placeholder="+91 98XXX XXXXX"
                 required
-                aria-invalid={Boolean(errors.mobileNumber)}
+                aria-invalid={Boolean(errors.mobileNumber)} aria-describedby={errors.mobileNumber ? 'err-mobileNumber' : undefined}
                 {...register('mobileNumber', {
                   onBlur: (e) => {
                     e.target.value = normalizePhoneInput(e.target.value);
@@ -156,7 +106,7 @@ export default function ContactForm() {
                 })}
                 className={inputClass}
               />
-              {errors.mobileNumber && <p className={errorClass}>{errors.mobileNumber.message}</p>}
+              {errors.mobileNumber && <p id="err-mobileNumber" className={errorClass}>{errors.mobileNumber.message}</p>}
             </div>
 
             <div>
@@ -169,11 +119,11 @@ export default function ContactForm() {
                 autoComplete="email"
                 autoCorrect="off"
                 autoCapitalize="none"
-                aria-invalid={Boolean(errors.email)}
+                aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'err-email' : undefined}
                 {...register('email')}
                 className={inputClass}
               />
-              {errors.email && <p className={errorClass}>{errors.email.message}</p>}
+              {errors.email && <p id="err-email" className={errorClass}>{errors.email.message}</p>}
             </div>
           </div>
 
@@ -186,11 +136,11 @@ export default function ContactForm() {
               type="text"
               placeholder="e.g. Office branding & acrylic signage enquiry"
               required
-              aria-invalid={Boolean(errors.subject)}
+              aria-invalid={Boolean(errors.subject)} aria-describedby={errors.subject ? 'err-subject' : undefined}
               {...register('subject')}
               className={inputClass}
             />
-            {errors.subject && <p className={errorClass}>{errors.subject.message}</p>}
+            {errors.subject && <p id="err-subject" className={errorClass}>{errors.subject.message}</p>}
           </div>
 
           <div>
@@ -201,21 +151,15 @@ export default function ContactForm() {
               id="contact-message"
               rows={4}
               required
-              aria-invalid={Boolean(errors.message)}
+              aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'err-message' : undefined}
               {...register('message')}
               className="w-full px-3.5 py-3 bg-white border border-[#767676]/60 focus:border-[#005AA5] rounded-[2px] text-[#101318]"
             />
-            {errors.message && <p className={errorClass}>{errors.message.message}</p>}
+            {errors.message && <p id="err-message" className={errorClass}>{errors.message.message}</p>}
           </div>
 
-          <button
-            type="submit"
-            className="w-full sm:w-auto px-7 py-4 bg-[#E31E24] hover:bg-[#B81419] text-white font-mono text-xs font-semibold uppercase tracking-[0.12em] rounded-[2px] transition-colors touch-target"
-          >
-            Continue to Send →
-          </button>
-        </form>
-      )}
-    </div>
+      <button type="submit" className="in-button">Review message</button>
+      <p className="text-sm text-[#4E5766]">You’ll choose WhatsApp or email after reviewing your message.</p>
+    </form>
   );
 }

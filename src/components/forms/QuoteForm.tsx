@@ -1,25 +1,32 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2, Mail, MessageCircle } from 'lucide-react';
+import Review, { type Draft } from './Review';
+import { INDUSTRIES } from '@/data/industries';
 import { SERVICES } from '@/data/services';
 import {
   quoteFormSchema,
   type QuoteFormValues,
   normalizePhoneInput
 } from '@/lib/validation/enquiry';
-import { buildQuoteMailtoLink, buildQuoteWhatsAppLink } from '@/lib/utils/whatsapp';
+import { buildQuoteMessage, buildQuoteMailtoLink, buildQuoteWhatsAppLink } from '@/lib/utils/whatsapp';
 
 export default function QuoteForm() {
-  const [preparedLinks, setPreparedLinks] = useState<{
-    whatsappUrl: string;
-    mailtoUrl: string;
-    serviceLabel: string;
-    fullName: string;
-  } | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [step, setStep] = useState(1);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const showStep = (next: number) => {
+    setDraft(null);
+    setStep(next);
+    requestAnimationFrame(() => {
+      heading.current?.focus({preventScroll:true});
+      heading.current?.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  };
 
   const {
     register,
+    trigger,
     handleSubmit,
     watch,
     setValue,
@@ -28,7 +35,7 @@ export default function QuoteForm() {
     resolver: zodResolver(quoteFormSchema),
     mode: 'onBlur',
     defaultValues: {
-      service: 'signage-solutions',
+      service: 'general',
       cityLocation: 'Pune',
       preferredContactMethod: 'whatsapp',
       measurementUnit: 'feet',
@@ -41,6 +48,8 @@ export default function QuoteForm() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const sector = INDUSTRIES.find(i => i.slug === params.get('industry'));
+    if (sector) setValue('projectDescription', sector.name + ' — ');
     const preselected = params.get('service');
     if (preselected && SERVICES.some((s) => s.slug === preselected)) {
       setValue('service', preselected as QuoteFormValues['service']);
@@ -48,6 +57,7 @@ export default function QuoteForm() {
   }, [setValue]);
 
   const selectedService = watch('service');
+  const emailRequired = watch('preferredContactMethod') === 'email';
 
   const onSubmit = (values: QuoteFormValues) => {
     const srvObj = SERVICES.find((s) => s.slug === values.service);
@@ -55,12 +65,7 @@ export default function QuoteForm() {
     const whatsappUrl = buildQuoteWhatsAppLink(values, serviceLabel);
     const mailtoUrl = buildQuoteMailtoLink(values, serviceLabel);
 
-    setPreparedLinks({
-      whatsappUrl,
-      mailtoUrl,
-      serviceLabel,
-      fullName: values.fullName
-    });
+    setDraft({whatsappUrl, mailtoUrl, message:buildQuoteMessage(values, serviceLabel)});
   };
 
   const inputClass =
@@ -68,178 +73,26 @@ export default function QuoteForm() {
   const labelClass = 'block text-sm font-semibold text-[#101318] mb-1.5';
   const errorClass = 'mt-1.5 text-xs font-medium text-[#B81419]';
 
+  if (draft) return <Review draft={draft} edit={() => showStep(1)} />;
+  const advance = async () => {
+    if (await trigger(['service','projectDescription'],{shouldFocus:true})) showStep(2);
+  };
   return (
-    <div className="bg-white border border-[#DCE1E8] p-6 sm:p-10 rounded-[2px]">
-      {preparedLinks ? (
-        <div
-          role="status"
-          aria-live="polite"
-          className="space-y-6 py-4"
-        >
-          <div className="flex items-start gap-3 text-[#005AA5]">
-            <CheckCircle2 className="w-7 h-7 shrink-0 mt-0.5" aria-hidden="true" />
-            <div>
-              <h2 className="font-display text-3xl font-bold uppercase text-[#101318]">
-                Quotation Summary Ready
-              </h2>
-              <p className="text-sm sm:text-base text-[#4E5766] mt-1">
-                Thank you, <strong>{preparedLinks.fullName}</strong>. Your formatted{' '}
-                <strong>{preparedLinks.serviceLabel}</strong> enquiry is ready to send directly to
-                our Pune team via WhatsApp or Email.
-              </p>
-            </div>
-          </div>
-
-          <div className="p-4 bg-[#F7F8FA] border border-[#DCE1E8] rounded-[2px] text-xs font-mono text-[#4E5766]">
-            Direct dispatch guarantees instant delivery to +91 90113 39821 without intermediate
-            delays. Choose your preferred channel below:
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={preparedLinks.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-[#25D366] hover:bg-[#1EB957] text-[#090D13] font-mono text-xs font-bold uppercase tracking-wider rounded-[2px] touch-target"
-            >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              Send Quote Request on WhatsApp →
-            </a>
-
-            <a
-              href={preparedLinks.mailtoUrl}
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-[#090D13] hover:bg-[#005AA5] text-white font-mono text-xs font-semibold uppercase tracking-wider rounded-[2px] touch-target"
-            >
-              <Mail className="w-4 h-4" aria-hidden="true" />
-              Send via Email Client
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setPreparedLinks(null)}
-              className="px-5 py-4 border border-[#DCE1E8] hover:border-[#101318] text-[#101318] font-mono text-xs uppercase tracking-wider rounded-[2px] touch-target"
-            >
-              Edit Details
-            </button>
-          </div>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
-          <div className="border-b border-[#DCE1E8] pb-4">
-            <p className="type-label text-[#E31E24] mb-1">Step-by-Step Specification</p>
-            <h2 className="font-display text-3xl font-bold uppercase text-[#101318]">
-              Project Quotation Details
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label htmlFor="quote-fullName" className={labelClass}>
-                Full Name <span className="text-[#E31E24]" aria-hidden="true">*</span>
-              </label>
-              <input
-                id="quote-fullName"
-                type="text"
-                autoComplete="name"
-                required
-                aria-invalid={Boolean(errors.fullName)}
-                aria-describedby={errors.fullName ? 'quote-fullName-err' : undefined}
-                {...register('fullName')}
-                className={inputClass}
-              />
-              {errors.fullName && (
-                <p id="quote-fullName-err" className={errorClass}>
-                  {errors.fullName.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="quote-companyName" className={labelClass}>
-                Company Name <span className="text-xs font-normal text-[#4E5766]">(Optional)</span>
-              </label>
-              <input
-                id="quote-companyName"
-                type="text"
-                autoComplete="organization"
-                {...register('companyName')}
-                className={inputClass}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="quote-mobileNumber" className={labelClass}>
-                Mobile / WhatsApp Number <span className="text-[#E31E24]" aria-hidden="true">*</span>
-              </label>
-              <input
-                id="quote-mobileNumber"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                placeholder="+91 98XXX XXXXX"
-                required
-                aria-invalid={Boolean(errors.mobileNumber)}
-                aria-describedby={errors.mobileNumber ? 'quote-mobile-err' : undefined}
-                {...register('mobileNumber', {
-                  onBlur: (e) => {
-                    e.target.value = normalizePhoneInput(e.target.value);
-                  }
-                })}
-                className={inputClass}
-              />
-              {errors.mobileNumber && (
-                <p id="quote-mobile-err" className={errorClass}>
-                  {errors.mobileNumber.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="quote-email" className={labelClass}>
-                Email Address <span className="text-xs font-normal text-[#4E5766]">(Optional)</span>
-              </label>
-              <input
-                id="quote-email"
-                type="email"
-                autoComplete="email"
-                autoCorrect="off"
-                autoCapitalize="none"
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={errors.email ? 'quote-email-err' : undefined}
-                {...register('email')}
-                className={inputClass}
-              />
-              {errors.email && (
-                <p id="quote-email-err" className={errorClass}>
-                  {errors.email.message}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="quote-cityLocation" className={labelClass}>
-                City / Project Location <span className="text-[#E31E24]" aria-hidden="true">*</span>
-              </label>
-              <input
-                id="quote-cityLocation"
-                type="text"
-                placeholder="e.g. Viman Nagar, Pune"
-                required
-                aria-invalid={Boolean(errors.cityLocation)}
-                aria-describedby={errors.cityLocation ? 'quote-city-err' : undefined}
-                {...register('cityLocation')}
-                className={inputClass}
-              />
-              {errors.cityLocation && (
-                <p id="quote-city-err" className={errorClass}>
-                  {errors.cityLocation.message}
-                </p>
-              )}
-            </div>
-
+    <form className="brief-form" noValidate onSubmit={event=>{
+      if (step===1) {
+        event.preventDefault();
+        void advance();
+      } else {
+        void handleSubmit(onSubmit)(event);
+      }
+    }}>
+      <p className="in-mark">Step 0{step} / 02</p>
+      <h2 ref={heading} tabIndex={-1} className="in-name">{step === 1 ? 'Your project' : 'Your contact details'}</h2>
+      <div className="form-track"><span style={{width:step===1?'50%':'100%'}} /></div>
+      <div hidden={step!==1} className="space-y-5">
             <div>
               <label htmlFor="quote-service" className={labelClass}>
-                Required Service <span className="text-[#E31E24]" aria-hidden="true">*</span>
+                What do you need? <span className="text-[#E31E24]" aria-hidden="true">*</span>
               </label>
               <select
                 id="quote-service"
@@ -249,14 +102,37 @@ export default function QuoteForm() {
               >
                 {SERVICES.map((srv) => (
                   <option key={srv.slug} value={srv.slug}>
-                    {srv.index} — {srv.name}
+                    {srv.name}
                   </option>
                 ))}
-                <option value="general">Multiple / Custom Requirement</option>
+                <option value="general">Multiple services or unsure</option>
               </select>
             </div>
+          <div>
+            <label htmlFor="quote-description" className={labelClass}>
+              Project Description <span className="text-[#E31E24]" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="quote-description"
+              rows={4}
+              required
+              placeholder="Briefly describe what you need designed, printed, cut, or installed..."
+              aria-invalid={Boolean(errors.projectDescription)}
+              aria-describedby={errors.projectDescription ? 'quote-desc-err' : undefined}
+              {...register('projectDescription')}
+              className="w-full px-3.5 py-3 bg-white border border-[#767676]/60 focus:border-[#005AA5] rounded-[2px] text-[#101318]"
+            />
+            {errors.projectDescription && (
+              <p id="quote-desc-err" className={errorClass}>
+                {errors.projectDescription.message}
+              </p>
+            )}
           </div>
 
+
+        <details className="brief-more" key={selectedService}>
+          <summary>Sizes, quantity and specifications <span>(optional)</span></summary>
+          <div className="space-y-5 pt-5">
           {/* Conditional Service-Specific Specifications */}
           {selectedService === 'signage-solutions' && (
             <fieldset className="bg-[#F7F8FA] border border-[#DCE1E8] p-5 rounded-[2px] space-y-4">
@@ -403,27 +279,10 @@ export default function QuoteForm() {
             </div>
           </div>
 
-          <div>
-            <label htmlFor="quote-description" className={labelClass}>
-              Project Description <span className="text-[#E31E24]" aria-hidden="true">*</span>
-            </label>
-            <textarea
-              id="quote-description"
-              rows={4}
-              required
-              placeholder="Briefly describe what you need designed, printed, cut, or installed..."
-              aria-invalid={Boolean(errors.projectDescription)}
-              aria-describedby={errors.projectDescription ? 'quote-desc-err' : undefined}
-              {...register('projectDescription')}
-              className="w-full px-3.5 py-3 bg-white border border-[#767676]/60 focus:border-[#005AA5] rounded-[2px] text-[#101318]"
-            />
-            {errors.projectDescription && (
-              <p id="quote-desc-err" className={errorClass}>
-                {errors.projectDescription.message}
-              </p>
-            )}
           </div>
-
+        </details>
+      </div>
+      <div hidden={step!==2} className="space-y-5">
           <fieldset className="space-y-2">
             <legend className={labelClass}>Preferred Contact Method</legend>
             <div className="flex flex-wrap gap-4">
@@ -443,19 +302,118 @@ export default function QuoteForm() {
             </div>
           </fieldset>
 
-          <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center px-7 py-4 bg-[#E31E24] hover:bg-[#B81419] text-white font-mono text-xs font-semibold uppercase tracking-[0.12em] rounded-[2px] transition-colors touch-target"
-            >
-              Generate Quotation Enquiry →
-            </button>
-            <p className="text-xs text-[#4E5766]">
-              Reviews and sends directly to our Pune desk via WhatsApp or Email.
-            </p>
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label htmlFor="quote-fullName" className={labelClass}>
+                Full Name <span className="text-[#E31E24]" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="quote-fullName"
+                type="text"
+                autoComplete="name"
+                required
+                aria-invalid={Boolean(errors.fullName)}
+                aria-describedby={errors.fullName ? 'quote-fullName-err' : undefined}
+                {...register('fullName')}
+                className={inputClass}
+              />
+              {errors.fullName && (
+                <p id="quote-fullName-err" className={errorClass}>
+                  {errors.fullName.message}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="quote-companyName" className={labelClass}>
+                Company Name <span className="text-xs font-normal text-[#4E5766]">(Optional)</span>
+              </label>
+              <input
+                id="quote-companyName"
+                type="text"
+                autoComplete="organization"
+                {...register('companyName')}
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="quote-mobileNumber" className={labelClass}>
+                Mobile / WhatsApp Number <span className="text-[#E31E24]" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="quote-mobileNumber"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="+91 98XXX XXXXX"
+                required
+                aria-invalid={Boolean(errors.mobileNumber)}
+                aria-describedby={errors.mobileNumber ? 'quote-mobile-err' : undefined}
+                {...register('mobileNumber', {
+                  onBlur: (e) => {
+                    e.target.value = normalizePhoneInput(e.target.value);
+                  }
+                })}
+                className={inputClass}
+              />
+              {errors.mobileNumber && (
+                <p id="quote-mobile-err" className={errorClass}>
+                  {errors.mobileNumber.message}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="quote-email" className={labelClass}>
+                Email {emailRequired ? "*" : "(optional)"}
+              </label>
+              <input
+                id="quote-email" required={emailRequired}
+                type="email"
+                autoComplete="email"
+                autoCorrect="off"
+                autoCapitalize="none"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'quote-email-err' : undefined}
+                {...register('email')}
+                className={inputClass}
+              />
+              {errors.email && (
+                <p id="quote-email-err" className={errorClass}>
+                  {errors.email.message}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="quote-cityLocation" className={labelClass}>
+                City / Project Location <span className="text-[#E31E24]" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="quote-cityLocation"
+                type="text"
+                placeholder="e.g. Viman Nagar, Pune"
+                required
+                aria-invalid={Boolean(errors.cityLocation)}
+                aria-describedby={errors.cityLocation ? 'quote-city-err' : undefined}
+                {...register('cityLocation')}
+                className={inputClass}
+              />
+              {errors.cityLocation && (
+                <p id="quote-city-err" className={errorClass}>
+                  {errors.cityLocation.message}
+                </p>
+              )}
+            </div>
+
           </div>
-        </form>
-      )}
-    </div>
+      </div>
+      <div className="in-actions">
+        {step===2 && <button type="button" className="underline py-3 cursor-pointer" onClick={()=>showStep(1)}>Back</button>}
+        <button type="submit" className="in-button">{step===1?'Continue':'Review request'}</button>
+      </div>
+      <p className="text-sm text-[#4E5766] mt-4">Review your request before sending it by WhatsApp or email.</p>
+    </form>
   );
 }

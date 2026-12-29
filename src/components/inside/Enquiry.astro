@@ -1,0 +1,67 @@
+---
+import { BUSINESS } from '@/config/business';
+import { buildGeneralWhatsAppLink } from '@/lib/utils/whatsapp';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import '@/styles/inside.css';
+interface Props { quote?: boolean; }
+const { quote = false } = Astro.props;
+---
+<section class="in-enquiry">
+  <div class="desk">
+    <div class="in-art">
+      <OptimizedImage src={quote?'/media/hero/hero-printing.webp':'/media/services/graphic-design.webp'} alt="" width={1200} height={900} sizes="(min-width:900px) 43vw,100vw" eager fetchpriority="high"/>
+    </div>
+    <div>
+      <span class="in-mark">Umesh Enterprises · Pune</span>
+      <h1 class="in-title">{quote?'Get a quote':'Get in touch'}<span>.</span></h1>
+      <p class="in-intro">{quote?'Share a few details for an estimate. Rough sizes are fine.':BUSINESS.address.formatted}</p>
+      <div class="desk-contact">
+        <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+        <a href={BUSINESS.emailHref}>{BUSINESS.email}</a>
+      </div>
+      {!quote && <div class="in-actions">
+        <a href={buildGeneralWhatsAppLink()} target="_blank" rel="noopener noreferrer" class="in-button">WhatsApp</a>
+        <a class="in-text" href={BUSINESS.mapsDirectionsUrl} target="_blank" rel="noopener noreferrer">Directions</a>
+      </div>}
+    </div>
+  </div>
+  <div class="desk-form"><slot />
+    {!quote && <div class="mt-8 border-t border-[#cfd6dd] pt-4">
+      <a class="in-text text-[#005aa5]" href="/request-quote/">Need a quote with sizes and quantities?</a>
+    </div>}
+    <a class="block text-sm underline mt-4 text-[#4e5766]" href="/privacy-policy/">Privacy policy</a>
+    <noscript>Use the phone or email links to get in touch. The enquiry form needs JavaScript to prepare a message.</noscript>
+  </div>
+</section>
+<style is:global>
+  .in-enquiry { display:grid; background:white; }
+  .desk { isolation:isolate; position:relative; overflow:hidden; display:flex; align-items:end; padding:3rem var(--gutter) 2rem; background:#090d13; color:white; }
+  .desk .in-mark { color:white; font-size:.7rem; }
+  .desk .in-art::after { background:linear-gradient(30deg,#060d17fa 6%,#060d17de 46%,#060d1766 95%); }
+  .desk .in-intro { max-width:37ch; margin-top:.9rem; }
+  .desk-contact { display:grid; gap:.3rem; justify-items:start; margin-top:1rem; overflow-wrap:anywhere; }
+  .desk-contact a:first-child { font-size:clamp(1.3rem,2.1vw,2rem); font-weight:750; }
+  .desk-contact a:hover { text-decoration:underline; }
+  .desk-form { width:100%; max-width:790px; padding:2.5rem var(--gutter); align-self:center; margin-inline:auto; min-width:0; }
+  .draft-copy { padding:1.25rem; background:#f1f5f8; border-left:3px solid var(--brand-blue); white-space:pre-wrap; font-size:.95rem; line-height:1.75; overflow-wrap:anywhere; }
+  .form-track { background:#e0e5eb; margin-block:1.3rem 1.8rem; }
+  .form-track span { display:block; height:3px; background:var(--brand-blue); }
+  .brief-more { border-block:1px solid #cfd6dd; padding-block:1rem; }
+  .brief-more summary { cursor:pointer; font-weight:700; }
+  .brief-more summary span { font-weight:500; color:#4e5766; font-size:.875rem; }
+  .brief-form :is(fieldset,select,input,textarea,div) { min-width:0; }
+  .brief-form input:not([type=radio]),.brief-form :is(select,textarea) { width:100%; border-color:#adb9c7; border-radius:3px; }
+  .brief-form [aria-invalid=true] { border-color:#b81419 !important; }
+  .brief-form :is(input,select,textarea):focus-visible { outline:2px solid var(--brand-blue); outline-offset:1px; }
+  .brief-form fieldset { max-width:100%; }
+  .brief-form fieldset legend { max-width:100%; }
+  .brief-form [hidden] { display:none; }
+  @media(min-width:900px) {
+    .in-enquiry { grid-template-columns:43% 57%; align-items:start; min-height:calc(100svh - var(--header-height)); }
+    .desk { position:sticky; top:var(--header-height); min-height:calc(100svh - var(--header-height)); padding:5vw var(--gutter); }
+    .desk .in-title { font-size:clamp(4rem,7vw,8rem); max-width:9ch; }
+    .desk .in-art::after { background:linear-gradient(5deg,#060d17 1%,#060d17cc 50%,transparent 97%); }
+    .desk-form { padding-block:4rem; }
+  }
+  @media (min-width:900px) and (max-width:1170px) { .brief-form .sm\\:grid-cols-3 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>

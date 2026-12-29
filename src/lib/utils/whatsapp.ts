@@ -27,7 +27,7 @@ export function buildProjectWhatsAppLink(projectName: string): string {
   );
 }
 
-export function buildQuoteWhatsAppLink(payload: QuoteEnquiryPayload, serviceLabel: string): string {
+export function buildQuoteMessage(payload: QuoteEnquiryPayload, serviceLabel: string): string {
   const lines: string[] = [
     'Hello Umesh Enterprises,',
     'I would like to request a quotation with the following details:',
@@ -65,27 +65,15 @@ export function buildQuoteWhatsAppLink(payload: QuoteEnquiryPayload, serviceLabe
 
   lines.push('', `Requirement Details:\n${payload.projectDescription}`);
 
-  return buildWhatsAppLink(lines.filter(Boolean).join('\n'));
+  return lines.filter(Boolean).join('\n');
+}
+
+export function buildQuoteWhatsAppLink(payload: QuoteEnquiryPayload, serviceLabel: string): string {
+  return buildWhatsAppLink(buildQuoteMessage(payload, serviceLabel));
 }
 
 export function buildQuoteMailtoLink(payload: QuoteEnquiryPayload, serviceLabel: string): string {
   const subject = encodeURIComponent(`Quotation Request — ${serviceLabel} (${payload.fullName})`);
-  const body = encodeURIComponent(
-    [
-      `Name: ${payload.fullName}`,
-      payload.companyName ? `Company: ${payload.companyName}` : '',
-      `Mobile: ${payload.mobileNumber}`,
-      payload.email ? `Email: ${payload.email}` : '',
-      `Location: ${payload.cityLocation}`,
-      `Service: ${serviceLabel}`,
-      payload.dimensions ? `Dimensions: ${payload.dimensions}` : '',
-      payload.quantity ? `Quantity: ${payload.quantity}` : '',
-      payload.preferredCompletionDate ? `Preferred Completion: ${payload.preferredCompletionDate}` : '',
-      '',
-      `Project Description:\n${payload.projectDescription}`
-    ]
-      .filter(Boolean)
-      .join('\n')
-  );
+  const body = encodeURIComponent(buildQuoteMessage(payload, serviceLabel));
   return `mailto:${BUSINESS.email}?subject=${subject}&body=${body}`;
 }

@@ -1,14 +1,11 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
-import ContactForm from '@/components/forms/ContactForm';
 import { BUSINESS } from '@/config/business';
-import { buildGeneralWhatsAppLink } from '@/lib/utils/whatsapp';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Enquiry from '@/components/inside/Enquiry.astro';
+import ContactForm from '@/components/forms/ContactForm';
 import { SEO_CONFIG } from '@/config/seo';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 
-const waLink = buildGeneralWhatsAppLink();
-const mapsEmbedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(BUSINESS.mapsEmbedQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 const siteUrl = (Astro.site?.toString() || SEO_CONFIG.siteUrl).replace(/\/$/, '');
 const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
   { name: 'Home', href: '/' },
@@ -21,105 +18,24 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
   description="Contact Umesh Enterprises at Tulja Bhavani Nagar, Pune-Nagar Road, Pune. Call +91 90113 39821, message on WhatsApp, or email info@umeshenterprisespune.com."
   extraSchemas={[breadcrumbSchema]}
 >
-  <section class="bg-[#090D13] text-[#F8FAFC] pt-[124px] pb-16 border-b border-[#26303D]">
-    <div class="ue-container">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} dark />
-      <p class="type-label text-[#E31E24] mb-3">Pune-Nagar Road · Direct Desk</p>
-      <h1 class="type-hero text-white">Contact Us.</h1>
-      <p class="type-body-lg text-[#BEC7D1] max-w-2xl mt-5">
-        Reach our Pune workshop directly by phone, WhatsApp, email, or visit us for material
-        discussions and project specifications.
-      </p>
+  <Enquiry><ContactForm client:load /></Enquiry>
+  <section class="ue-container in-band in-split">
+    <div>
+      <p class="in-mark">Visit us</p>
+      <h2 class="in-display">Pune-Nagar Road<span>.</span></h2>
+      <p class="in-copy mt-4">{BUSINESS.address.formatted}</p>
+      <a class="in-text mt-4" href={BUSINESS.mapsDirectionsUrl} target="_blank" rel="noopener noreferrer">Get directions</a>
     </div>
+    <details id="map" class="in-list in-row">
+      <summary>Show Google Map</summary>
+      <iframe title="Tulja Bhavani Nagar, Pune" class="w-full h-80 border-0" data-src={'https://maps.google.com/maps?q='+encodeURIComponent(BUSINESS.mapsEmbedQuery)+'&z=15&output=embed'} referrerpolicy="no-referrer"></iframe>
+    </details>
   </section>
-
-  <section class="bg-[#F7F8FA] text-[#101318] py-16 md:py-24">
-    <div class="ue-container grid lg:grid-cols-12 gap-10 items-start">
-      <div class="lg:col-span-5 space-y-6">
-        <div class="bg-white border border-[#DCE1E8] p-7 rounded-[2px] space-y-6">
-          <div>
-            <span class="type-label text-[#005AA5] block mb-1">Workshop Address</span>
-            <p class="text-base font-medium text-[#101318] leading-relaxed">
-              {BUSINESS.name}<br />
-              {BUSINESS.address.street}, {BUSINESS.address.locality},<br />
-              {BUSINESS.address.city}, {BUSINESS.address.state}, {BUSINESS.address.country}.
-            </p>
-          </div>
-
-          <div class="border-t border-[#DCE1E8] pt-5 space-y-3">
-            <div>
-              <span class="type-label text-[#4E5766] block">Telephone</span>
-              <a
-                href={BUSINESS.phoneHref}
-                class="font-mono text-lg font-semibold text-[#101318] hover:text-[#E31E24]"
-              >
-                {BUSINESS.phoneDisplay}
-              </a>
-            </div>
-            <div>
-              <span class="type-label text-[#4E5766] block">Email</span>
-              <a
-                href={BUSINESS.emailHref}
-                class="text-base font-medium text-[#005AA5] hover:text-[#E31E24] break-all"
-              >
-                {BUSINESS.email}
-              </a>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 pt-2">
-            <a
-              href={waLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-center py-3.5 bg-[#25D366] hover:bg-[#1EB957] text-[#090D13] font-mono text-xs font-bold uppercase tracking-wider rounded-[2px] touch-target"
-            >
-              WhatsApp
-            </a>
-            <a
-              href={BUSINESS.mapsDirectionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-center py-3.5 bg-[#090D13] hover:bg-[#005AA5] text-white font-mono text-xs font-semibold uppercase tracking-wider rounded-[2px] touch-target"
-            >
-              Directions →
-            </a>
-          </div>
-        </div>
-
-        <!-- Map Embed -->
-        <div class="bg-white border border-[#DCE1E8] rounded-[2px] overflow-hidden">
-          <iframe
-            title="Umesh Enterprises Location — Tulja Bhavani Nagar, Pune-Nagar Road"
-            src={mapsEmbedSrc}
-            width="600"
-            height="340"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            class="w-full h-[300px] border-0"
-          ></iframe>
-        </div>
-      </div>
-
-      <div class="lg:col-span-7 space-y-6">
-        <ContactForm client:load />
-
-        <div class="bg-[#090D13] text-white p-6 rounded-[2px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p class="font-display text-2xl font-bold uppercase">Need a Detailed Quote?</p>
-            <p class="text-sm text-[#BEC7D1]">
-              Use our service-specific quotation builder for dimensions, print specs, and site
-              mounting details.
-            </p>
-          </div>
-          <a
-            href="/request-quote/"
-            class="px-5 py-3 bg-[#E31E24] hover:bg-[#B81419] text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-[2px] shrink-0 text-center"
-          >
-            Open Quote Builder →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <script>
+    const map = document.querySelector<HTMLDetailsElement>('#map');
+    map?.addEventListener('toggle',()=>{
+      const frame=map.querySelector('iframe');
+      if (map.open && frame && frame.dataset.src && !frame.hasAttribute('src')) frame.src=frame.dataset.src;
+    });
+  </script>
 </BaseLayout>

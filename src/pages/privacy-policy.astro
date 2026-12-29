@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import Lead from '@/components/inside/Lead.astro';
 import { BUSINESS } from '@/config/business';
 ---
 
@@ -8,50 +8,24 @@ import { BUSINESS } from '@/config/business';
   title="Privacy Policy"
   description={`Privacy policy for ${BUSINESS.name}, Pune.`}
 >
-  <section class="bg-[#F7F8FA] text-[#101318] pt-[124px] pb-20">
-    <div class="ue-container max-w-3xl space-y-6">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
-      <h1 class="type-section-heading">Privacy Policy</h1>
-      <p class="type-body text-[#4E5766]">
-        {BUSINESS.name} ({BUSINESS.address.formatted}) respects visitor privacy and collects only
-        the information you voluntarily submit when requesting a quotation or contacting our team.
-      </p>
-
-      <div class="bg-white border border-[#DCE1E8] p-6 sm:p-8 rounded-[2px] space-y-5 text-sm sm:text-base text-[#4E5766] leading-relaxed">
-        <div>
-          <h2 class="font-display text-2xl font-bold uppercase text-[#101318] mb-2">
-            1. Information You Provide
-          </h2>
-          <p>
-            When you prepare an enquiry or quotation request (such as name, company name, mobile
-            number, email address, city, and project specifications), that information is used
-            solely to respond to your business enquiry and prepare pricing or technical estimates.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="font-display text-2xl font-bold uppercase text-[#101318] mb-2">
-            2. Third-Party Services &amp; Tracking
-          </h2>
-          <p>
-            This website does not load third-party advertising trackers. When you choose to initiate
-            a WhatsApp conversation, email message, or Google Maps directions lookup, your interaction
-            is handled directly by those platforms under their respective privacy policies.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="font-display text-2xl font-bold uppercase text-[#101318] mb-2">
-            3. Contact Regarding Your Data
-          </h2>
-          <p>
-            For questions regarding your enquiry information, contact us at{' '}
-            <a href={BUSINESS.emailHref} class="text-[#005AA5] underline">
-              {BUSINESS.email}
-            </a>{' '}
-            or call <a href={BUSINESS.phoneHref} class="font-mono text-[#101318]">{BUSINESS.phoneDisplay}</a>.
-          </p>
-        </div>
+  <Lead page="Privacy" title="Privacy policy" intro="How Umesh Enterprises handles enquiries and quote requests." />
+  <section class="ue-container in-band in-split">
+    <div>
+      <p class="in-mark">Privacy questions</p>
+      <a class="font-bold text-[#005aa5] break-words" href={BUSINESS.emailHref}>{BUSINESS.email}</a>
+      <a href={BUSINESS.phoneHref} class="block py-3">{BUSINESS.phoneDisplay}</a>
+      <p class="in-copy">{BUSINESS.address.formatted}</p>
+    </div>
+    <div class="in-copy space-y-8">
+      <div><h2 class="in-name mb-3">Enquiries and quotes</h2>
+        <p>The forms prepare a draft in your browser using the contact details and project information you enter. Reviewing the draft does not send it to our team or save it in a website database.</p>
+        <p>We use the details you send to discuss your project, prepare estimates and respond to your questions.</p>
+      </div>
+      <div><h2 class="in-name mb-3">WhatsApp and email</h2>
+        <p>When you open a draft in WhatsApp or an email app, that service receives the message details. Review the message there and choose whether to send it. Avoid including sensitive information in the draft.</p>
+      </div>
+      <div><h2 class="in-name mb-3">Maps and links</h2>
+        <p>Opening the map loads content from Google. Directions, social links and messaging services take you to third-party platforms that handle data under their own privacy policies.</p>
       </div>
     </div>
   </section>

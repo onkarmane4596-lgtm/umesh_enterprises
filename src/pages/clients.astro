@@ -1,7 +1,7 @@
 ---
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
-import ContactCTA from '@/components/home/ContactCTA.astro';
+import Lead from '@/components/inside/Lead.astro';
 import { getPublishedClients } from '@/lib/content/repository';
 
 const clients = getPublishedClients();
@@ -13,42 +13,24 @@ const hasClients = clients.length > 0;
   description="Organisations partnering with Umesh Enterprises in Pune for branding, printing, and signage."
   noindex={!hasClients}
 >
-  <section class="bg-[#F7F8FA] text-[#101318] pt-[124px] pb-20">
-    <div class="ue-container">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Clients' }]} />
-      <h1 class="type-section-heading mb-4">Client Partners</h1>
-
-      {
-        hasClients ? (
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 pt-6">
-            {clients.map((client) => (
-              <div class="bg-white border border-[#DCE1E8] p-6 rounded-[2px] flex flex-col items-center justify-center gap-3 min-h-[140px]">
-                <img
-                  src={client.logo}
-                  alt={client.name}
-                  loading="lazy"
-                  class="max-h-[64px] w-auto object-contain"
-                />
-                <span class="font-mono text-xs text-[#4E5766] text-center">{client.name}</span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div class="bg-white border border-[#DCE1E8] p-8 rounded-[2px] max-w-2xl">
-            <p class="type-body text-[#4E5766]">
-              Looking for a particular type of project? Browse our services and design concepts or ask us about similar work.
-            </p>
-            <a
-              href="/projects/"
-              class="inline-block mt-5 font-mono text-xs uppercase tracking-wider text-[#005AA5] hover:text-[#E31E24] font-semibold"
-            >
-              View Our Work →
-            </a>
-          </div>
-        )
-      }
+  <Lead page="Clients" title={hasClients ? 'Our clients':'Working together'} intro="We work with business owners, architects, interior designers and agencies on print and signage across Pune." />
+  {hasClients && <section aria-label="Clients" class="in-white pb-16">
+    <ul class="ue-container grid grid-cols-2 md:grid-cols-4 gap-px">
+      {clients.map(client=><li class="bg-[#f4f6f8] flex flex-col items-center justify-center p-6 gap-4">
+        <img src={client.logo} alt="" class="h-16 object-contain" loading="lazy" />
+        <span class="text-sm font-semibold text-center">{client.name}</span>
+      </li>)}
+    </ul>
+  </section>}
+  <section class="ue-container in-band in-split">
+    <figure class="in-reel"><div class="in-photo"><OptimizedImage src="/media/services/corporate-branding.webp" alt="Reception and office glass graphics concept" width={1200} height={800} /></div>
+      <figcaption class="in-note">Office interiors · Concept visual</figcaption>
+    </figure>
+    <div>
+      <p class="in-mark">Project planning</p>
+      <h2 class="in-display">Have a site in mind<span>?</span></h2>
+      <p class="in-copy mt-5">A photo of the space and rough dimensions help us suggest a material and finish. If you already have brand guidelines, we can work from those too.</p>
+      <div class="in-actions"><a class="in-button" href="/contact/">Talk to our team</a><a class="in-text" href="/industries/">Explore industries</a></div>
     </div>
   </section>
-
-  <ContactCTA />
 </BaseLayout>

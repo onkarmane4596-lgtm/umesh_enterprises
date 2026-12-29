@@ -1,0 +1,30 @@
+---
+import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+import '@/styles/inside.css';
+interface Props {
+  page: string;
+  title: string;
+  intro?: string;
+  parent?: { label: string; href: string };
+  image?: string;
+  alt?: string;
+  caption?: string;
+}
+const {page, title, intro, parent, image, alt = '', caption} = Astro.props;
+const items = [{label: 'Home', href: '/'}, ...(parent ? [parent] : []), {label:page}];
+---
+<section class:list={['in-lead', image ? 'in-cover' : 'in-paper']}>
+  {image && <div class="in-art">
+    <OptimizedImage src={image} alt={alt} width={1600} height={950} sizes="100vw" eager fetchpriority="high" />
+  </div>}
+  <div class="ue-container in-head">
+    <Breadcrumbs items={items} dark={!!image} />
+    <div>
+      <h1 class="in-title">{title}<span>.</span></h1>
+      {intro && <p class="in-intro">{intro}</p>}
+      {Astro.slots.has('default') && <div class="in-actions"><slot /></div>}
+    </div>
+    {caption && <small class="in-credit">{caption}</small>}
+  </div>
+</section>

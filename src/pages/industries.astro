@@ -1,7 +1,7 @@
 ---
+import { SERVICES } from '@/data/services';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
-import ContactCTA from '@/components/home/ContactCTA.astro';
+import Lead from '@/components/inside/Lead.astro';
 import { INDUSTRIES } from '@/data/industries';
 import { SEO_CONFIG } from '@/config/seo';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';
@@ -18,62 +18,30 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
   description="Corporate, IT, retail, real estate, architecture, manufacturing, hospitality, education, and event branding, printing & signage applications in Pune."
   extraSchemas={[breadcrumbSchema]}
 >
-  <section class="bg-[#090D13] text-[#F8FAFC] pt-[124px] pb-16 border-b border-[#26303D]">
-    <div class="ue-container">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Industries' }]} dark />
-      <p class="type-label text-[#E31E24] mb-3">Sector Applications</p>
-      <h1 class="type-hero text-white">Industries We Serve.</h1>
-      <p class="type-body-lg text-[#BEC7D1] max-w-2xl mt-5">
-        Tailored branding, print collateral, safety signage, and architectural fabrication built
-        around how each sector operates across Pune.
-      </p>
+  <Lead page="Industries" title="Industries we serve" image="/media/services/corporate-branding.webp" alt="Glass partitions and wayfinding in an office lobby" caption="Office branding concept"
+    intro="From floor directories on a campus to window displays in a mall, explore the signs and graphics that fit your space." />
+  <section class="in-white">
+    <div class="ue-container in-band in-split">
+      <div class="in-sticky">
+        <p class="in-mark">Applications</p>
+        <h2 class="in-display">Choose your industry<span>.</span></h2>
+        <a href="/services/" class="in-text mt-5">All services</a>
+      </div>
+      <div class="in-list">
+        {INDUSTRIES.map((industry,i) => (
+          <details class="in-row" name="sectors" id={industry.slug} open={i===0}>
+            <summary><span class="type-label text-[#005AA5]">0{i+1}</span><span class="flex-1">{industry.name}</span></summary>
+            <div class="in-copy">
+              <ul class="in-points">{industry.applications.map(item=><li>{item}</li>)}</ul>
+              <div class="in-links">{industry.recommendedServices.map(name=>{
+                const service = SERVICES.find(s=>s.name===name);
+                return service && <a class="in-text text-[#005AA5]" href={'/services/'+service.slug+'/'}>{service.shortName}</a>
+              })}</div>
+              <a class="in-button mt-3" href={'/request-quote/?service=general&industry='+industry.slug}>Plan a project</a>
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
-
-  <section class="bg-[#F7F8FA] text-[#101318] py-16 md:py-24">
-    <div class="ue-container grid md:grid-cols-2 gap-6">
-      {
-        INDUSTRIES.map((sector, idx) => (
-          <article class="bg-white border border-[#DCE1E8] p-7 sm:p-8 rounded-[2px] flex flex-col justify-between gap-6">
-            <div>
-              <span class="font-mono text-xs text-[#E31E24] font-semibold block mb-2">
-                SECTOR {String(idx + 1).padStart(2, '0')}
-              </span>
-              <h2 class="font-display text-3xl font-bold uppercase text-[#101318]">
-                {sector.name}
-              </h2>
-              <p class="type-body text-[#4E5766] mt-3">{sector.summary}</p>
-
-              <ul class="mt-5 space-y-2 border-t border-[#DCE1E8] pt-4">
-                {sector.applications.map((app) => (
-                  <li class="flex items-start gap-2.5 text-sm text-[#101318]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#005AA5] mt-2 shrink-0" aria-hidden="true" />
-                    <span>{app}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#DCE1E8]">
-              <div class="flex flex-wrap gap-1.5">
-                {sector.recommendedServices.map((s) => (
-                  <span class="px-2.5 py-1 bg-[#F7F8FA] border border-[#DCE1E8] font-mono text-[11px] rounded-[2px]">
-                    {s}
-                  </span>
-                ))}
-              </div>
-              <a
-                href="/request-quote/"
-                class="font-mono text-xs uppercase tracking-wider text-[#E31E24] hover:underline font-semibold"
-              >
-                Enquire →
-              </a>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
-  <ContactCTA />
 </BaseLayout>

@@ -12,25 +12,23 @@ import type { GalleryImage, ProjectCategory, ProjectItem } from '@/types/project
 import { buildProjectWhatsAppLink } from '@/lib/utils/whatsapp';
 
 interface ProjectGalleryProps {
-  isRealWorkAvailable: boolean;
   projects: ProjectItem[];
   images: GalleryImage[];
 }
 
 const CATEGORIES: Array<{ id: 'all' | ProjectCategory; label: string }> = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'branding', label: 'Corporate Branding' },
+  { id: 'all', label: 'All' },
+  { id: 'branding', label: 'Branding' },
   { id: 'signage', label: 'Signage' },
   { id: 'printing', label: 'Printing' },
-  { id: 'designing', label: 'Graphic Design' },
-  { id: 'laser-cutting', label: 'Routing & Laser Cutting' },
+  { id: 'designing', label: 'Design' },
+  { id: 'laser-cutting', label: 'Laser & CNC' },
   { id: 'installation', label: 'Installation' }
 ];
 
 const PAGE_SIZE = 12;
 
 export default function ProjectGallery({
-  isRealWorkAvailable,
   projects,
   images
 }: ProjectGalleryProps) {
@@ -90,7 +88,7 @@ export default function ProjectGallery({
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null || lightboxIdx === null) return;
+    if (zoomed || touchStartX.current === null || lightboxIdx === null) return;
     const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
     const delta = endX - touchStartX.current;
     touchStartX.current = null;
@@ -103,60 +101,23 @@ export default function ProjectGallery({
     setZoomed(false);
   };
 
-  const filteredProjects =
-    activeCat === 'all' ? projects : projects.filter((p) => p.category === activeCat);
+  const filteredProjects = projects.filter(p => p.hasFullCaseStudy && (activeCat === 'all' || p.category === activeCat));
 
   return (
-    <div className="space-y-12">
-      {/* Notice when using concept visuals */}
-      {!isRealWorkAvailable && (
-        <div className="bg-white border border-[#DCE1E8] p-5 rounded-[2px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-sm text-[#4E5766]">
-            These are illustrative concepts. Contact us for samples suited to your space or print run.
-          </p>
-          <a
-            href="/request-quote/"
-            className="font-mono text-xs uppercase tracking-wider text-[#005AA5] hover:text-[#E31E24] font-semibold shrink-0"
-          >
-            Request Samples / Quote →
-          </a>
-        </div>
-      )}
-
-      {/* Filter Tabs */}
-      <div
-        role="tablist"
-        aria-label="Filter gallery by service category"
-        className="flex flex-wrap gap-2 pb-4 border-b border-[#DCE1E8]"
-      >
-        {CATEGORIES.map((cat) => {
-          const active = activeCat === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setActiveCat(cat.id)}
-              className={`px-4 py-2.5 font-mono text-xs uppercase tracking-wider rounded-[2px] border transition-colors touch-target ${
-                active
-                  ? 'bg-[#005AA5] border-[#005AA5] text-white font-semibold'
-                  : 'bg-white border-[#DCE1E8] text-[#4E5766] hover:text-[#101318] hover:border-[#101318]'
-              }`}
-            >
-              {cat.label}
-            </button>
-          );
-        })}
+    <div className="work-grid">
+      <div role="group" aria-label="Filter gallery by service" className="work-filter">
+        {CATEGORIES.filter(c=>c.id === 'all' || images.some(img=>img.category===c.id)).map(cat =>
+          <button type="button" key={cat.id} aria-pressed={activeCat===cat.id}
+            onClick={()=>setActiveCat(cat.id)}>{cat.label}</button>
+        )}
+        <span aria-live="polite">{filteredImages.length} {filteredImages.length===1?'image':'images'}</span>
       </div>
-
-      {/* Named Case Studies when present */}
-      {isRealWorkAvailable && filteredProjects.length > 0 && (
+      {filteredProjects.length > 0 && (
         <div className="grid md:grid-cols-2 gap-6">
           {filteredProjects.map((proj) => (
             <a
               key={proj.id}
-              href={proj.hasFullCaseStudy ? `/projects/${proj.slug}/` : '#'}
+              href={`/projects/${proj.slug}/`}
               className="group bg-white border border-[#DCE1E8] hover:border-[#005AA5] rounded-[2px] overflow-hidden transition-colors block"
             >
               <div className="aspect-[16/10] bg-[#121820] overflow-hidden">
@@ -209,16 +170,18 @@ export default function ProjectGallery({
             return (
               <figure
                 key={img.id}
-                className={`${spanClass} group bg-white border border-[#DCE1E8] rounded-[2px] overflow-hidden flex flex-col`}
+                className={`${spanClass} work-image group`}
               >
                 <button
                   type="button"
                   onClick={() => setLightboxIdx(idx)}
-                  aria-label={`Open ${img.caption || img.alt} in full-screen lightbox`}
-                  className="relative aspect-[16/10] w-full bg-[#121820] overflow-hidden text-left"
+                  aria-label={`Open ${img.isConceptVisual ? CATEGORIES.find(c=>c.id===img.category)?.label + ' concept' : img.caption || img.alt} in full-screen lightbox`}
+                  className="relative w-full bg-[#121820] overflow-hidden text-left"
                 >
                   <img
-                    src={img.src}
+                    src={img.thumbSrc || img.src}
+                    srcSet={img.thumbSrc && img.width>480 ? img.thumbSrc + " 480w, " + img.src + " " + img.width + "w" : undefined}
+                    sizes="(min-width: 1024px) 56vw, 100vw"
                     alt={img.alt}
                     width={img.width}
                     height={img.height}
@@ -229,9 +192,9 @@ export default function ProjectGallery({
                     <Maximize2 className="w-4 h-4" aria-hidden="true" />
                   </span>
                 </button>
-                <figcaption className="px-4 py-3 flex items-center justify-between gap-3 border-t border-[#DCE1E8]">
-                  <span className="font-mono text-xs text-[#101318] truncate">
-                    {img.caption || img.alt}
+                <figcaption className="flex items-center justify-between gap-3 py-3">
+                  <span className="font-bold text-base truncate">
+                    {img.isConceptVisual ? CATEGORIES.find(c=>c.id===img.category)?.label + ' concept' : img.caption || img.alt}
                   </span>
                   <a
                     href={buildProjectWhatsAppLink(img.caption || img.category)}
@@ -268,6 +231,7 @@ export default function ProjectGallery({
         onClose={() => setLightboxIdx(null)}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
+        data-lenis-prevent
         className="fixed inset-0 m-0 w-full h-full max-w-none max-h-none bg-[#090D13]/95 text-white p-4 sm:p-6"
       >
         {activeLightboxImage && (
@@ -305,12 +269,12 @@ export default function ProjectGallery({
               </div>
             </div>
 
-            <div className="flex-1 flex items-center justify-center overflow-auto">
+            <div className="flex-1 min-h-0 flex overflow-auto">
               <img
                 src={activeLightboxImage.src}
                 alt={activeLightboxImage.alt}
-                className={`transition-transform duration-300 border border-[#26303D] ${
-                  zoomed ? 'scale-150 cursor-zoom-out' : 'max-h-[72vh] w-auto object-contain cursor-zoom-in'
+                className={`m-auto shrink-0 border border-[#26303D] ${
+                  zoomed ? 'w-[150%] max-w-none cursor-zoom-out' : 'max-h-full w-auto object-contain cursor-zoom-in'
                 }`}
                 onClick={() => setZoomed((z) => !z)}
               />
@@ -354,7 +318,7 @@ export default function ProjectGallery({
                 rel="noopener noreferrer"
                 className="px-5 py-2.5 bg-[#E31E24] hover:bg-[#B81419] text-white font-mono text-xs uppercase tracking-wider font-semibold rounded-[2px] touch-target"
               >
-                Enquire About Similar Work →
+                Discuss this idea →
               </a>
             </div>
           </div>

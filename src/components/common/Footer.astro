@@ -1,16 +1,18 @@
 ---
+import { getPublishedClients } from '@/lib/content/repository';
 import { BRAND } from '@/config/brand';
 import { BUSINESS } from '@/config/business';
 import { FOOTER_LINKS, MEGA_MENU_SERVICES } from '@/config/navigation';
 import { buildGeneralWhatsAppLink } from '@/lib/utils/whatsapp';
 
+const company = [...FOOTER_LINKS.company, ...(getPublishedClients().length ? [{label:'Clients',href:'/clients/'}] : [])];
 const currentYear = new Date().getFullYear();
 const whatsappLink = buildGeneralWhatsAppLink();
 ---
 
 <footer class="bg-[#090D13] text-[#F8FAFC] border-t border-[#26303D]">
   <div class="ue-container py-16 md:py-24">
-    <!-- Closing Editorial Headline -->
+    {!['/request-quote','/contact'].includes(Astro.url.pathname.replace(/\/$/,'')) && (
     <div class="grid lg:grid-cols-12 gap-10 pb-14 border-b border-[#26303D] items-end">
       <div class="lg:col-span-8">
         <p class="type-label text-[#E31E24] mb-4">
@@ -38,7 +40,7 @@ const whatsappLink = buildGeneralWhatsAppLink();
       </div>
     </div>
 
-    <!-- Navigation & Contact Grid -->
+    )}
     <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 py-14 border-b border-[#26303D]">
       <div class="lg:col-span-4 space-y-5">
         <a href="/" class="inline-flex bg-white px-2.5 py-1.5 rounded-[2px]">
@@ -52,10 +54,10 @@ const whatsappLink = buildGeneralWhatsAppLink();
           />
         </a>
         <p class="text-sm text-[#A6B2C2] leading-relaxed max-w-sm">
-          {BUSINESS.overview}
+          Design, printing, signage and installation for offices, shops and vehicles in Pune.
         </p>
         <p class="font-mono text-xs text-[#8692A2]">
-          Earlier identity: {BUSINESS.legacyName} (Jan {BUSINESS.establishedYear})
+          Established as {BUSINESS.legacyName} in {BUSINESS.establishedYear}
         </p>
       </div>
 
@@ -79,7 +81,7 @@ const whatsappLink = buildGeneralWhatsAppLink();
         <h3 class="type-label text-[#8692A2] mb-4">Company</h3>
         <ul class="space-y-2.5 text-sm">
           {
-            FOOTER_LINKS.company.map((link) => (
+            company.map((link) => (
               <li>
                 <a href={link.href} class="text-[#DCE1E8] hover:text-white transition-colors">
                   {link.label}

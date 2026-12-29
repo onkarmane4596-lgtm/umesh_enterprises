@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumbs from '@/components/common/Breadcrumbs.astro';
+import Lead from '@/components/inside/Lead.astro';
 import ProjectGallery from '@/components/projects/ProjectGallery';
-import ContactCTA from '@/components/home/ContactCTA.astro';
-import { getPortfolioShowcase } from '@/lib/content/repository';
+import { getPortfolioShowcase, getDerivativesForSrc } from '@/lib/content/repository';
 import { SEO_CONFIG } from '@/config/seo';
 import { buildBreadcrumbSchema } from '@/lib/seo/schema';
 
@@ -20,30 +19,27 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
   description="Explore Umesh Enterprises' corporate branding, 3D LED signage, commercial printing, CNC routing, laser cutting, and installation portfolio in Pune."
   extraSchemas={[breadcrumbSchema]}
 >
-  <section class="bg-[#090D13] text-[#F8FAFC] pt-[124px] pb-16 border-b border-[#26303D]">
+  <Lead page="Our work" title={portfolio.isRealWorkAvailable?'Our work':'Design concepts'}
+    intro={portfolio.isRealWorkAvailable?'Explore projects by service. Open a photograph to see the details.':'These illustrations show possible finishes and applications. Ask us for samples for your project.'} />
+  <section class="in-white pb-20" aria-label="Project gallery">
     <div class="ue-container">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Our Work' }]} dark />
-      <p class="type-label text-[#E31E24] mb-3">
-        {portfolio.isRealWorkAvailable ? 'Completed Projects & Gallery' : 'Production Showcase'}
-      </p>
-      <h1 class="type-hero text-white">Our Work.</h1>
-      <p class="type-body-lg text-[#BEC7D1] max-w-2xl mt-5">
-        Filter across corporate branding, signage, commercial print, graphic design, laser
-        cutting, and on-site execution.
-      </p>
+      <ProjectGallery client:load projects={portfolio.projects} images={portfolio.images.map(image=>({...image,thumbSrc:getDerivativesForSrc(image.src).thumbWebp}))} />
     </div>
   </section>
-
-  <section class="bg-[#F7F8FA] text-[#101318] py-14 md:py-20">
-    <div class="ue-container">
-      <ProjectGallery
-        client:load
-        isRealWorkAvailable={portfolio.isRealWorkAvailable}
-        projects={portfolio.projects}
-        images={portfolio.images}
-      />
-    </div>
-  </section>
-
-  <ContactCTA />
 </BaseLayout>
+
+<style is:global>
+  .work-filter { display:flex; align-items:center; flex-wrap:wrap; margin-bottom:1.6rem; border-block:1px solid #dce1e8; padding:.55rem 0; gap:.1rem .45rem; }
+  .work-filter button { min-height:44px; padding:.5rem .7rem; border-radius:3px; font-weight:700; font-size:.91rem; }
+  .work-filter button:hover { background:#e6eef5; }
+  .work-filter button[aria-pressed=true] { background:#101318; color:white; }
+  .work-filter span { margin-left:auto; font:500 .76rem var(--font-mono); color:#4e5766; }
+  .work-grid button { cursor:pointer; }
+  .work-grid>div+div { margin-top:1.3rem; }
+  .work-image { min-width:0; }
+  .work-image>button { display:block; aspect-ratio:1.38; }
+  .work-image figcaption a { min-height:44px; display:inline-flex; align-items:center; }
+  html:has(.work-grid dialog[open]) { overflow:hidden; }
+  @media(min-width:1024px){ .work-image>button { aspect-ratio:auto; height:min(34vw,510px); } }
+  @media(max-width:520px){ .work-filter button { font-size:.85rem; padding-inline:.5rem; } }
+</style>

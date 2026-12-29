@@ -1,0 +1,12 @@
+---
+import type { ServiceItem } from '@/types/services';
+import OptimizedImage from '@/components/common/OptimizedImage.astro';
+interface Props { items: ServiceItem[]; }
+const { items } = Astro.props;
+---
+<div class="in-mosaic">
+  {items.map(item => <a class="in-reel" href={'/services/'+item.slug+'/'}>
+    <div class="in-photo"><OptimizedImage src={item.heroImage} alt={item.heroImageAlt} width={1200} height={800} sizes="(min-width:850px) 32vw, 100vw" /></div>
+    <h3 class="in-name">{item.shortName}</h3>
+  </a>)}
+</div>
