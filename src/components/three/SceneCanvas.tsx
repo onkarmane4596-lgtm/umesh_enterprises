@@ -17,32 +17,37 @@ export default function SceneCanvas({
   const containerRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<SignageSceneController | null>(null);
   const [webglReady, setWebglReady] = useState(true);
+  // The user can change stages while the WebGL module is downloading.
+  const latest = useRef({ progress, nightMode });
+  useEffect(() => {
+    latest.current = { progress, nightMode };
+    controllerRef.current?.setProgress(progress);
+    controllerRef.current?.setNightMode(nightMode);
+  }, [progress, nightMode]);
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || reducedMotion) {
-      setWebglReady(false);
-      return;
-    }
+    if (!container || reducedMotion) return;
 
     let mounted = true;
     let observer: IntersectionObserver | null = null;
 
     // Detect WebGL capability safely before loading Three.js scene
     const testCanvas = document.createElement('canvas');
-    const gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+    const gl = testCanvas.getContext('webgl2');
     if (!gl) {
       setWebglReady(false);
       return;
     }
 
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
     import('./SignageScene')
       .then(({ SignageSceneController }) => {
         if (!mounted || !containerRef.current) return;
         const controller = new SignageSceneController({
           container: containerRef.current,
-          initialProgress: progress,
-          initialNightMode: nightMode
+          initialProgress: latest.current.progress,
+          initialNightMode: latest.current.nightMode
         });
         controllerRef.current = controller;
 
@@ -79,17 +84,9 @@ export default function SceneCanvas({
     };
   }, [reducedMotion]);
 
-  useEffect(() => {
-    controllerRef.current?.setProgress(progress);
-  }, [progress]);
-
-  useEffect(() => {
-    controllerRef.current?.setNightMode(nightMode);
-  }, [nightMode]);
-
   if (!webglReady || reducedMotion) {
     // Accessible crisp architectural SVG fallback mirroring the 6 fabrication stages
-    const illuminated = nightMode || activeStageIndex >= 4;
+    const illuminated = nightMode;
     const exploded = activeStageIndex === 1 || activeStageIndex === 2;
     return (
       <div
@@ -99,7 +96,7 @@ export default function SceneCanvas({
         role="img"
         aria-label="Dimensional signage construction diagram showing vector outline, aluminum return, LED layer, and acrylic face"
       >
-        <svg viewBox="0 0 480 340" className="w-full max-w-[440px] h-auto" aria-hidden="true">
+        <svg viewBox="0 0 480 340" className="w-full max-w-[440px] h-full" aria-hidden="true">
           <defs>
             <filter id="ue-glow" x="-40%" y="-40%" width="180%" height="180%">
               <feGaussianBlur stdDeviation="14" result="blur" />
@@ -123,7 +120,7 @@ export default function SceneCanvas({
           {/* LED Glow Layer */}
           {activeStageIndex >= 1 && (
             <g
-              transform={`translate(${exploded ? 0 : 0}, 0)`}
+
               filter={illuminated ? 'url(#ue-glow)' : undefined}
             >
               <path

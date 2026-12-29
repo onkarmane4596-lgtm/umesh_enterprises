@@ -8,7 +8,7 @@ export const SEO_CONFIG = {
   defaultDescription:
     'Established in Pune in 2011, Umesh Enterprises delivers end-to-end corporate branding, commercial digital & offset printing, 3D & LED signage, laser cutting, and on-site installation.',
   locale: 'en_IN',
-  defaultOgImage: '/media/hero/hero-signage.png',
+  defaultOgImage: '/media/hero/hero-signage.webp',
   localKeywords: [
     'Corporate branding services in Pune',
     'Signage manufacturers in Pune',

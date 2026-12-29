@@ -1,113 +1,41 @@
 ---
 import { BUSINESS } from '@/config/business';
-import { getVerifiedStatistics, getYearsOfExperience } from '@/data/statistics';
+import { getVerifiedStatistics } from '@/data/statistics';
 import OptimizedImage from '@/components/common/OptimizedImage.astro';
 
-const yearsExperience = getYearsOfExperience();
-const verifiedStats = getVerifiedStatistics();
+const stats = getVerifiedStatistics().filter(stat => stat.id !== 'experience-years');
 ---
-
-<section class="bg-[#F7F8FA] text-[#101318] py-20 md:py-28 border-b border-[#DCE1E8] ue-grid-hairline">
-  <div class="ue-container">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-3">
-          <span class="w-8 h-[2px] bg-[#E31E24]" aria-hidden="true"></span>
-          <span class="type-label text-[#005AA5]">
-            Pune Workshop · Since {BUSINESS.establishedLabel}
-          </span>
-        </div>
-
-        <h2 class="type-section-heading text-[#101318]">
-          We turn ideas into physical brand experiences.
-        </h2>
-
-        <p class="type-body-lg text-[#4E5766] max-w-2xl">
-          Established in Pune in January {BUSINESS.establishedYear} (originally under the name{' '}
-          <strong class="font-semibold text-[#101318]">{BUSINESS.legacyName}</strong>), Umesh
-          Enterprises brings graphic design, commercial digital and offset printing, custom
-          signage, CNC routing, laser cutting, and on-site installation together under one
-          coordinated process.
-        </p>
-
-        <div class="pt-4 flex flex-wrap items-center gap-6">
-          <a
-            href="/about/"
-            class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] font-semibold text-[#101318] hover:text-[#E31E24] border-b border-[#101318] hover:border-[#E31E24] pb-1 transition-colors"
-          >
-            Read Our Story →
-          </a>
-          <a
-            href="/services/"
-            class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] font-semibold text-[#005AA5] hover:text-[#E31E24] transition-colors"
-          >
-            Explore All 6 Services
-          </a>
-        </div>
-      </div>
-
-      <!-- Right Column: Verified Heritage & Studio Visual -->
-      <div class="lg:col-span-5 space-y-6">
-        <div class="bg-white border border-[#DCE1E8] p-6 sm:p-8 rounded-[2px]">
-          <div class="flex items-baseline justify-between gap-4 border-b border-[#DCE1E8] pb-5">
-            <div>
-              <span class="type-label text-[#4E5766] block mb-1">Active Craft in Pune</span>
-              <span class="font-display text-6xl sm:text-7xl font-bold text-[#005AA5] leading-none">
-                {yearsExperience}+
-              </span>
-            </div>
-            <div class="text-right">
-              <span class="font-mono text-xs uppercase tracking-wider text-[#E31E24] block font-semibold">
-                Years
-              </span>
-              <span class="font-mono text-[11px] text-[#4E5766]">
-                Est. Jan {BUSINESS.establishedYear}
-              </span>
-            </div>
+<section class="ue-container grid items-center md:grid-cols-2 gap-8 md:gap-16 py-16 lg:py-28">
+  <div>
+    <p class="type-label text-[#005AA5] mb-5">About {BUSINESS.name}</p>
+    <h2 class="type-section-heading">From a business card<br />to a building facade<span class="text-[#E31E24]">.</span></h2>
+    <p class="type-body-lg mt-6 text-[#4E5766] max-w-[44ch]">
+      We started in {BUSINESS.address.city} in {BUSINESS.establishedLabel} as {BUSINESS.legacyName}.
+      Today we help businesses carry the same colours, lettering and artwork from printed stationery
+      to reception walls, shop signs and vehicles.
+    </p>
+    {stats.length > 0 && (
+      <dl class="flex flex-wrap gap-6 mt-6">
+        {stats.map(stat => (
+          <div>
+            <dt class="text-sm">{stat.label}</dt>
+            <dd class="type-sub-heading text-[#005AA5]">{stat.value}</dd>
           </div>
-
-          <div class="grid grid-cols-2 gap-4 pt-5 text-sm">
-            <div>
-              <span class="type-label text-[#4E5766] block">Location</span>
-              <p class="font-medium text-[#101318] mt-1">
-                {BUSINESS.address.street}, {BUSINESS.address.locality}
-              </p>
-            </div>
-            <div>
-              <span class="type-label text-[#4E5766] block">Workflow</span>
-              <p class="font-medium text-[#101318] mt-1">Design → Print → Fabrication → Site</p>
-            </div>
-          </div>
-
-          {
-            verifiedStats.length > 1 && (
-              <div class="grid grid-cols-2 gap-4 pt-5 mt-5 border-t border-[#DCE1E8]">
-                {verifiedStats.slice(1).map((stat) => (
-                  <div>
-                    <span class="font-display text-3xl font-bold text-[#101318]">{stat.value}</span>
-                    <span class="block text-xs text-[#4E5766] mt-0.5">{stat.label}</span>
-                  </div>
-                ))}
-              </div>
-            )
-          }
-        </div>
-
-        <figure class="relative overflow-hidden border border-[#DCE1E8] bg-white rounded-[2px]">
-          <OptimizedImage
-            src="/media/services/graphic-design.webp"
-            alt="Print design specimens, colour swatches and acrylic material samples"
-            width={1200}
-            height={900}
-            sizes="(max-width: 1024px) 100vw, 40vw"
-            class="w-full aspect-[4/3] object-cover"
-          />
-          <figcaption class="px-4 py-2.5 bg-white border-t border-[#DCE1E8] font-mono text-[11px] uppercase tracking-wider text-[#4E5766] flex items-center justify-between">
-            <span>Material &amp; Colour Calibration</span>
-            <span class="text-[#005AA5]">Concept Visual</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
+        ))}
+      </dl>
+    )}
+    <a class="inline-block py-3 mt-4 border-b-2 border-[#E31E24] font-bold hover:text-[#005AA5]" href="/about/">Our story</a>
   </div>
+  <figure>
+    <OptimizedImage
+      src="/media/services/graphic-design.webp"
+      alt="A studio concept pairing red and blue paper samples with acrylic panels"
+      width={1200} height={900}
+      sizes="(max-width: 768px) 100vw, 45vw"
+      class="w-full aspect-[4/3] object-cover"
+    />
+    <figcaption class="mt-3 flex justify-between gap-3 text-sm text-[#4E5766]">
+      <span>Colour and material study</span><span>Concept visual</span>
+    </figcaption>
+  </figure>
 </section>

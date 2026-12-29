@@ -103,9 +103,9 @@ export default function MobileNavigation({
     <div className="lg:hidden flex items-center gap-2">
       <a
         href={PRIMARY_CTA.href}
-        className="hidden sm:inline-flex items-center px-3.5 py-2 bg-[#E31E24] text-white font-mono text-[11px] uppercase tracking-wider font-semibold rounded-[2px] touch-target"
+        className="inline-flex items-center px-2 min-[360px]:px-3.5 py-2 bg-[#E31E24] text-white font-mono text-[11px] uppercase tracking-wider font-semibold rounded-[2px] touch-target"
       >
-        Quote
+        <span className="hidden min-[360px]:inline">Get a&nbsp;</span>quote
       </a>
 
       <button

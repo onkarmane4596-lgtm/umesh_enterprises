@@ -112,7 +112,7 @@ async function optimizeImage(fileAbs, baseDir, prefix) {
       await sharp(fileAbs)
         .rotate()
         .resize({ width, withoutEnlargement: true })
-        .avif({ quality: 62 })
+        .avif({ quality: 62, effort: 3 })
         .toFile(outAvif);
     }
 

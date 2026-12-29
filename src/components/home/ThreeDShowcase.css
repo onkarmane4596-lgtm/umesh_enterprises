@@ -1,0 +1,89 @@
+.ue-build { background: #090d13; color: white; }
+.ue-build-panel {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--header-height));
+  padding-block: clamp(1rem, 3svh, 3rem);
+}
+.ue-build-track[data-pin] .ue-build-panel { position: sticky; top: var(--header-height); }
+/* Give the sticky panel room to travel inside the content box. */
+.ue-build-track[data-pin]::after { content: ''; display: block; height: 175svh; }
+.ue-build-header, .ue-build-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+.ue-build-header { margin-bottom: 1rem; }
+.ue-build-header button, .ue-build-links a {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.ue-build-header button { border: 1px solid #485467; padding: 0 .75rem; min-width: 7.75rem; }
+.ue-build button { cursor: pointer; border-radius: 3px; }
+.ue-build button:hover { background: #223248; }
+.ue-build-body, .ue-build-info { display: grid; gap: 1rem; }
+.ue-build-scene {
+  position: relative;
+  overflow: hidden;
+  background: #131a24;
+  height: clamp(220px, 32svh, 370px);
+}
+.ue-build-caption {
+  position: absolute;
+  left: .8rem;
+  top: .65rem;
+  font: 500 .72rem var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #d9e2ee;
+  pointer-events: none;
+}
+.ue-build-progress {
+  height: 3px;
+  position: absolute;
+  inset: auto 0 0;
+  background: #ff343c;
+  transform-origin: left;
+}
+.ue-build-info h3 { font-size: clamp(1.9rem, 4.2vw, 4rem); font-weight: 700; line-height: 1; }
+.ue-build-info p { margin-top: .65rem; color: #ced6e0; font-size: .9375rem; line-height: 1.5; min-height: 4.5em; }
+.ue-build-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.ue-build-controls button {
+  padding: .45rem .15rem;
+  border: 1px solid #344153;
+  color: #d7deea;
+  font: 600 1rem/1.1 var(--font-display);
+  min-height: 48px;
+}
+.ue-build-controls span { display: block; font: 500 .65rem var(--font-mono); opacity: .85; }
+.ue-build-controls button[aria-current] { background: #005aa5; border-color: #529ee1; color: white; }
+.ue-build-links a:first-child:hover { text-decoration: underline; }
+.ue-build-links a:last-child { background: var(--brand-red); border-radius: 3px; padding-inline: 1rem; }
+.ue-build-links a:last-child:hover { background: var(--brand-red-dark); }
+@media (max-width: 380px) {
+  .ue-build-header button { min-width: 44px; }
+  .ue-build-header button span { display: none; }
+  .ue-build-info p { font-size: .875rem; min-height: 6em; }
+}
+@media (min-width: 900px) {
+  .ue-build-body { grid-template-columns: 1.35fr 1fr; gap: 4vw; }
+  .ue-build-header { margin-bottom: 2rem; }
+  .ue-build-scene { height: clamp(390px, 55svh, 620px); }
+  .ue-build-info { align-content: space-evenly; }
+  .ue-build-info p { font-size: clamp(1rem, 1.25vw, 1.25rem); min-height: 6em; line-height: 1.5; max-width: 43ch; }
+  .ue-build-controls button { padding: .85rem .2rem; font-size: 1.2rem; }
+  .ue-build-track[data-pin]::after { height: 210svh; }
+}
+@media (max-height: 800px) and (max-width: 899px) {
+  .ue-build-panel { padding-block: 1rem; }
+  .ue-build-header { margin-bottom: .625rem; }
+  .ue-build-body, .ue-build-info { gap: .625rem; }
+  .ue-build-scene { height: clamp(190px, 30svh, 240px); }
+  .ue-build-info p { min-height: 6em; font-size: .875rem; }
+}

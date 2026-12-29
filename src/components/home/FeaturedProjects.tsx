@@ -50,8 +50,7 @@ export default function FeaturedProjects({
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
             {!isRealWorkAvailable && (
               <p className="text-xs font-mono text-[#4E5766] max-w-sm bg-[#F7F8FA] border border-[#DCE1E8] px-3.5 py-2.5 rounded-[2px]">
-                Showing studio concept visuals. Real client photography uploaded to{' '}
-                <code>public/uploads/gallery/</code> automatically populates this portfolio.
+                These illustrations show possible finishes and applications for your project.
               </p>
             )}
             <a

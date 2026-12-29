@@ -53,7 +53,6 @@ export class SignageSceneController {
   private currentNight = 0;
   private pointerX = 0;
   private pointerY = 0;
-  private needsRender = true;
   private isVisible = true;
   private rafId = 0;
   private disposed = false;
@@ -66,8 +65,8 @@ export class SignageSceneController {
     this.targetNight = options.initialNightMode ? 1 : 0;
     this.currentNight = this.targetNight;
 
-    const width = Math.max(this.container.clientWidth, 300);
-    const height = Math.max(this.container.clientHeight, 280);
+    const width = Math.max(this.container.clientWidth, 1);
+    const height = Math.max(this.container.clientHeight, 1);
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -261,7 +260,6 @@ export class SignageSceneController {
     this.resizeObserver.observe(this.container);
 
     this.applySceneState();
-    this.startLoop();
   }
 
   private createArchitecturalUShape(scale: number): THREE.Shape {
@@ -291,7 +289,7 @@ export class SignageSceneController {
     const clamped = Math.max(0, Math.min(1, progress));
     if (Math.abs(clamped - this.targetProgress) > 0.0005) {
       this.targetProgress = clamped;
-      this.needsRender = true;
+      this.requestRender();
     }
   }
 
@@ -299,29 +297,29 @@ export class SignageSceneController {
     const val = night ? 1 : 0;
     if (val !== this.targetNight) {
       this.targetNight = val;
-      this.needsRender = true;
+      this.requestRender();
     }
   }
 
   public setPointer(x: number, y: number) {
     this.pointerX = Math.max(-1, Math.min(1, x));
     this.pointerY = Math.max(-1, Math.min(1, y));
-    this.needsRender = true;
+    this.requestRender();
   }
 
   public setVisibility(visible: boolean) {
     this.isVisible = visible;
-    if (visible) this.needsRender = true;
+    if (visible) this.requestRender();
   }
 
   private handleResize() {
     if (this.disposed) return;
-    const width = Math.max(this.container.clientWidth, 300);
-    const height = Math.max(this.container.clientHeight, 280);
+    const width = Math.max(this.container.clientWidth, 1);
+    const height = Math.max(this.container.clientHeight, 1);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
-    this.needsRender = true;
+    this.requestRender();
   }
 
   private lerp(a: number, b: number, t: number): number {
@@ -342,8 +340,7 @@ export class SignageSceneController {
       this.smoothstep(0.15, 0.3, p) * (1 - this.smoothstep(0.52, 0.72, p));
     const fabricationOrbit =
       this.smoothstep(0.28, 0.45, p) * (1 - this.smoothstep(0.65, 0.85, p));
-    const autoIllumination = this.smoothstep(0.7, 0.88, p);
-    const nightBlend = Math.max(autoIllumination, this.currentNight);
+    const nightBlend = this.currentNight;
 
     // Wireframe fades out as physical surfaces take over
     this.wireMat.opacity = Math.max(0.06, 1 - this.smoothstep(0.14, 0.36, p));
@@ -395,25 +392,25 @@ export class SignageSceneController {
     this.renderer.render(this.scene, this.camera);
   }
 
-  private startLoop() {
-    const tick = () => {
-      if (this.disposed) return;
-      this.rafId = requestAnimationFrame(tick);
-      if (!this.isVisible) return;
-
-      const diffProgress = Math.abs(this.targetProgress - this.currentProgress);
-      const diffNight = Math.abs(this.targetNight - this.currentNight);
-
-      if (diffProgress > 0.0005 || diffNight > 0.001 || this.needsRender) {
-        this.currentProgress = this.lerp(this.currentProgress, this.targetProgress, 0.11);
-        this.currentNight = this.lerp(this.currentNight, this.targetNight, 0.09);
-        this.applySceneState();
-        if (diffProgress <= 0.0005 && diffNight <= 0.001) {
-          this.needsRender = false;
-        }
+  // Render only while visible and moving. One pending frame can handle many scroll events.
+  private requestRender() {
+    if (this.disposed || !this.isVisible || this.rafId) return;
+    this.rafId = requestAnimationFrame(() => {
+      this.rafId = 0;
+      if (this.disposed || !this.isVisible) return;
+      this.currentProgress = this.lerp(this.currentProgress, this.targetProgress, 0.11);
+      this.currentNight = this.lerp(this.currentNight, this.targetNight, 0.09);
+      if (Math.abs(this.currentProgress - this.targetProgress) < 0.0005) {
+        this.currentProgress = this.targetProgress;
       }
-    };
-    this.rafId = requestAnimationFrame(tick);
+      if (Math.abs(this.currentNight - this.targetNight) < 0.001) {
+        this.currentNight = this.targetNight;
+      }
+      this.applySceneState();
+      if (this.currentProgress !== this.targetProgress || this.currentNight !== this.targetNight) {
+        this.requestRender();
+      }
+    });
   }
 
   public dispose() {

@@ -112,12 +112,7 @@ export default function ProjectGallery({
       {!isRealWorkAvailable && (
         <div className="bg-white border border-[#DCE1E8] p-5 rounded-[2px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p className="text-sm text-[#4E5766]">
-            <strong className="text-[#101318]">Concept Showcase Active:</strong> Drop real project
-            photographs into{' '}
-            <code className="font-mono text-xs bg-[#F7F8FA] px-1.5 py-0.5 border border-[#DCE1E8]">
-              public/uploads/gallery/
-            </code>{' '}
-            and rebuild to automatically populate live completed work without editing code.
+            These are illustrative concepts. Contact us for samples suited to your space or print run.
           </p>
           <a
             href="/request-quote/"

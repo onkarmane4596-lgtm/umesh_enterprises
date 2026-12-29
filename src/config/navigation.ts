@@ -36,7 +36,7 @@ export const MEGA_MENU_SERVICES: MegaMenuService[] = [
     label: 'Corporate Branding',
     summary: 'Indoor, outdoor, retail, mall & vehicle environmental graphics.',
     href: '/services/corporate-branding/',
-    previewImage: '/media/services/corporate-branding.png'
+    previewImage: '/media/services/corporate-branding.webp'
   },
   {
     index: '02',
@@ -44,7 +44,7 @@ export const MEGA_MENU_SERVICES: MegaMenuService[] = [
     label: 'Signage Solutions',
     summary: '2D, 3D, LED, acrylic, industrial safety & reflective signage.',
     href: '/services/signage-solutions/',
-    previewImage: '/media/hero/hero-signage.png'
+    previewImage: '/media/hero/hero-signage.webp'
   },
   {
     index: '03',
@@ -52,7 +52,7 @@ export const MEGA_MENU_SERVICES: MegaMenuService[] = [
     label: 'Printing Solutions',
     summary: 'UV, latex, eco-solvent, offset, digital colour & short-run print.',
     href: '/services/printing-solutions/',
-    previewImage: '/media/hero/hero-printing.png'
+    previewImage: '/media/hero/hero-printing.webp'
   },
   {
     index: '04',
@@ -60,7 +60,7 @@ export const MEGA_MENU_SERVICES: MegaMenuService[] = [
     label: 'Graphic Design',
     summary: 'Logos, brochures, stationery & print-ready production artwork.',
     href: '/services/graphic-design/',
-    previewImage: '/media/services/graphic-design.png'
+    previewImage: '/media/services/graphic-design.webp'
   },
   {
     index: '05',
@@ -68,7 +68,7 @@ export const MEGA_MENU_SERVICES: MegaMenuService[] = [
     label: 'Routing & Laser Cutting',
     summary: 'Precision CNC routing, laser cutting & custom dimensional cutouts.',
     href: '/services/routing-laser-cutting/',
-    previewImage: '/media/hero/hero-laser.png'
+    previewImage: '/media/hero/hero-laser.webp'
   },
   {
     index: '06',
@@ -76,7 +76,7 @@ export const MEGA_MENU_SERVICES: MegaMenuService[] = [
     label: 'Installation Services',
     summary: 'Coordinated on-site signage, graphics & corporate rollouts.',
     href: '/services/installation/',
-    previewImage: '/media/services/installation.png'
+    previewImage: '/media/services/installation.webp'
   }
 ];
 
