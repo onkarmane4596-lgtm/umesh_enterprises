@@ -481,7 +481,7 @@ export const SERVICES: ServiceItem[] = [
       {
         question: 'Do you install signage and graphics across Pune and nearby industrial belts?',
         answer:
-          'Yes. Based on Pune-Nagar Road, we serve commercial hubs, IT parks, retail corridors, and industrial zones across Pune and surrounding areas.'
+          'Yes. Based in Kharadi (Old Mundhwa Road), we serve commercial hubs, IT parks, retail corridors, and industrial zones across Pune and surrounding areas.'
       }
     ],
     relatedSlugs: ['signage-solutions', 'corporate-branding', 'printing-solutions'],

@@ -15,20 +15,20 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteUrl, [
 
 <BaseLayout
   title="Contact Umesh Enterprises Pune"
-  description="Contact Umesh Enterprises at Tulja Bhavani Nagar, Pune-Nagar Road, Pune. Call +91 90113 39821, message on WhatsApp, or email info@umeshenterprisespune.com."
+  description="Contact Umesh Enterprises at Shop No. 1, Kachole House, Old Mundhwa Rd, Tukaram Nagar, Kharadi, Pune 411014. Call +91 90113 39821, message on WhatsApp, or email info@umeshenterprisespune.com."
   extraSchemas={[breadcrumbSchema]}
 >
   <Enquiry><ContactForm client:load /></Enquiry>
   <section class="ue-container in-band in-split">
     <div>
       <p class="in-mark">Visit us</p>
-      <h2 class="in-display">Pune-Nagar Road<span>.</span></h2>
+      <h2 class="in-display">Kharadi, Pune<span>.</span></h2>
       <p class="in-copy mt-4">{BUSINESS.address.formatted}</p>
       <a class="in-text mt-4" href={BUSINESS.mapsDirectionsUrl} target="_blank" rel="noopener noreferrer">Get directions</a>
     </div>
     <details id="map" class="in-list in-row">
       <summary>Show Google Map</summary>
-      <iframe title="Tulja Bhavani Nagar, Pune" class="w-full h-80 border-0" data-src={'https://maps.google.com/maps?q='+encodeURIComponent(BUSINESS.mapsEmbedQuery)+'&z=15&output=embed'} referrerpolicy="no-referrer"></iframe>
+      <iframe title="Umesh Enterprises Pune — Old Mundhwa Rd, Kharadi, Pune 411014" class="w-full h-80 border-0" data-src={'https://maps.google.com/maps?q='+encodeURIComponent(BUSINESS.mapsEmbedQuery)+'&z=16&output=embed'} referrerpolicy="no-referrer"></iframe>
     </details>
   </section>
   <script>

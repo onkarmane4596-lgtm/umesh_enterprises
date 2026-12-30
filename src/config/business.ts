@@ -17,17 +17,23 @@ export const BUSINESS: BusinessConfig = {
   emailHref: 'mailto:info@umeshenterprisespune.com',
   facebookUrl: 'https://www.facebook.com/umeshenterprisespune/',
   address: {
-    street: 'Tulja Bhavani Nagar',
-    locality: 'Pune-Nagar Road',
+    street: 'Shop No. 1, Kachole House, Sr. No. 29/3, Plot No. 3, Old Mundhwa Rd',
+    locality: 'Tukaram Nagar, Kharadi',
     city: 'Pune',
     state: 'Maharashtra',
+    postalCode: '411014',
     country: 'India',
-    formatted: 'Tulja Bhavani Nagar, Pune-Nagar Road, Pune, Maharashtra, India',
-    shortFormatted: 'Tulja Bhavani Nagar, Pune-Nagar Road, Pune'
+    formatted:
+      'Shop No. 1, Kachole House, Sr. No. 29/3, Plot No. 3, Old Mundhwa Rd, Tukaram Nagar, Kharadi, Pune, Maharashtra 411014, India',
+    shortFormatted: 'Kachole House, Old Mundhwa Rd, Kharadi, Pune 411014'
   },
-  mapsDirectionsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Umesh+Enterprises+Tulja+Bhavani+Nagar+Pune+Nagar+Road+Pune+Maharashtra',
-  mapsEmbedQuery: 'Tulja Bhavani Nagar, Pune-Nagar Road, Pune, Maharashtra',
+  coordinates: {
+    lat: 18.5517817,
+    lng: 73.9293289
+  },
+  mapsDirectionsUrl: 'https://maps.app.goo.gl/4cUXdjTXpX8Sz3GW6',
+  mapsEmbedQuery:
+    'Umesh Enterprises Pune, Shop No.1, Kachole House, Old Mundhwa Rd, Kharadi, Pune, Maharashtra 411014',
   credit: {
     prefix: 'Powered by',
     name: 'TECHSARTHI'

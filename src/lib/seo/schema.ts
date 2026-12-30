@@ -32,8 +32,19 @@ export function buildLocalBusinessSchema(siteUrl: string) {
       streetAddress: `${BUSINESS.address.street}, ${BUSINESS.address.locality}`,
       addressLocality: BUSINESS.address.city,
       addressRegion: BUSINESS.address.state,
+      ...(BUSINESS.address.postalCode ? { postalCode: BUSINESS.address.postalCode } : {}),
       addressCountry: 'IN'
     },
+    ...(BUSINESS.coordinates
+      ? {
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: BUSINESS.coordinates.lat,
+            longitude: BUSINESS.coordinates.lng
+          }
+        }
+      : {}),
+    hasMap: BUSINESS.mapsDirectionsUrl,
     areaServed: {
       '@type': 'City',
       name: 'Pune'

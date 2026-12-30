@@ -3,6 +3,7 @@ export interface BusinessAddress {
   locality: string;
   city: string;
   state: string;
+  postalCode?: string;
   country: string;
   formatted: string;
   shortFormatted: string;
@@ -24,6 +25,10 @@ export interface BusinessConfig {
   emailHref: string;
   facebookUrl: string;
   address: BusinessAddress;
+  coordinates?: {
+    lat: number;
+    lng: number;
+  };
   mapsDirectionsUrl: string;
   mapsEmbedQuery: string;
   credit: {
